@@ -1,0 +1,39 @@
+# This is for pseudo filesystem selinux context label
+
+# Why this file is needed?
+# All pseudo filesystem should label by genfscon - this is for performance issue, kill ueventd loading, improve system performance.
+# All common pseudo filesystem should label in common - in device/amlogic/common/sepolicy
+#                                           or module - in <module path>/sepolicy
+# genfscon cannot use regexp
+# We do not want put all device/SOC/driver path in common
+# Device specific sysfs mostly, has a addr value (varies in each device)
+
+# so we put the varies sysfs here.
+
+# vts required wakeup labeled to sysfs_wakeup, for SOC specific device
+genfscon sysfs /devices/platform/soc/fdc00000.ethernet/wakeup                       u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/fe010288.rtc/wakeup                                u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/fe010288.rtc/rtc/rtc0/alarmtimer.2.auto/wakeup     u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/fe330000.audiobus/fe330000.audiobus:vad/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/fe084040.ir/wakeup                                 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/fe088000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:2/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/fe044000.aocec/wakeup4                             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/fe340018.hifidsp0/wakeup                           u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/fe350018.hifidsp1/wakeup                           u:object_r:sysfs_wakeup:s0
+
+genfscon sysfs /devices/platform/fe010288.rtc/rtc/rtc0/alarmtimer.1.auto/wakeup      u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/fde00000.crg3drd/xhci-hcd-meson.1.auto/usb1/1-1/1-1.3/wakeup   u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/fde00000.crg3drd/xhci-hcd-meson.2.auto/usb1/1-1/1-1.3/wakeup   u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/fe044000.aocec/wakeup2                              u:object_r:sysfs_wakeup:s0
+
+# vts need add the node under /sys/class/net/ set to sysfs_net, however, framework
+# can setup correct for common modules, these soc related failed.
+# /sys/devices/platform/soc(/.*)?\/net(/.*)?           u:object_r:sysfs_net:s0
+genfscon sysfs /devices/platform/soc/fdc00000.ethernet/net                                 u:object_r:sysfs_net:s0
+genfscon sysfs /devices/platform/soc/fe088000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:2/net u:object_r:sysfs_net:s0
+
+genfscon sysfs /devices/platform/fe400000.bifrost/gpu_memory                             u:object_r:sysfs_gpu:s0
+genfscon sysfs /devices/platform/fe400000.bifrost/ctx_mem_pool_size                      u:object_r:sysfs_gpu:s0
+genfscon sysfs /devices/platform/fe400000.bifrost/mem_pool_size                          u:object_r:sysfs_gpu:s0
+genfscon sysfs /devices/platform/fe400000.bifrost/ctx_lp_mem_pool_size                   u:object_r:sysfs_gpu:s0
+genfscon sysfs /devices/platform/fe400000.bifrost/gpuinfo                                u:object_r:sysfs_gpu:s0

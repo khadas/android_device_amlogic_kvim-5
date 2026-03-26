@@ -1,0 +1,60 @@
+{
+  "Nodes": [
+    {
+      "Name": "INTERACTIVE_ACTION",
+      "Path": "/sys/class/meson_pm/early_suspend_trigger",
+      "Values": [
+        "0",
+        "1"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "CPUScalingGovernor",
+      "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor",
+      "Values": [
+        "schedutil",
+        "performance"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "GPUCmd",
+      "Path": "/sys/class/mpgpu/mpgpucmd",
+      "Values": [
+        " ",
+        "preheat"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true
+    }
+  ],
+  "Actions": [
+    {
+      "PowerHint": "INTERACTIVE",
+      "Node": "INTERACTIVE_ACTION",
+      "Duration": 0,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "CPUScalingGovernor",
+      "Duration": 3000,
+      "Value": "performance"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "CPUScalingGovernor",
+      "Duration": 3000,
+      "Value": "performance"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "GPUCmd",
+      "Duration": 300,
+      "Value": "preheat"
+    }
+  ]
+}

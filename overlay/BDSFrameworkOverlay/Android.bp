@@ -1,0 +1,10 @@
+package {
+    default_applicable_licenses: ["device_amlogic_akee_license"],
+}
+
+runtime_resource_overlay {
+    name: "BDSFrameworkOverlay",
+    resource_dirs: ["res"],
+    product_specific: true,
+    sdk_version: "current",
+}

@@ -1,0 +1,4 @@
+on post-fs-data
+    insmod /vendor/lib/modules/virtual_touchscreen.ko
+    insmod /vendor/lib/modules/gt9xx.ko
+

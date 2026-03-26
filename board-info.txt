@@ -1,0 +1,2 @@
+require board=Akee
+require version-bootloader=01.01.230810.132804

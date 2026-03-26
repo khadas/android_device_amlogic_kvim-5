@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (C) 2012 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<Included>
+    <Decoders>
+        <MediaCodec name="c2.amlogic.hevc.decoder" type="video/hevc" update="true">
+            <Limit name="measured-frame-rate-352x288" range="247-248" />
+            <Limit name="measured-frame-rate-640x360" range="110-128" />
+            <Limit name="measured-frame-rate-720x480" range="247-247" />
+            <Limit name="measured-frame-rate-1280x720" range="248-248" />
+            <Limit name="measured-frame-rate-1920x1080" range="260-263" />
+            <Limit name="measured-frame-rate-3840x2160" range="121-122" />
+            <Limit name="performance-point-3840x2160" range="60-60" />
+        </MediaCodec>
+        <MediaCodec name="c2.amlogic.hevc.decoder.secure" type="video/hevc" update="true">
+            <Limit name="performance-point-3840x2160" range="60-60" />
+        </MediaCodec>
+    </Decoders>
+</Included>
