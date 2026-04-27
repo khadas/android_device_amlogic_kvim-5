@@ -162,6 +162,13 @@ VENDOR_ENCODER_SUPPORT_WAVE521 := true
 ##########################################################################
 include device/amlogic/$(PRODUCT_DIR)/aml_media_support.mk
 
+#########################################################################
+#
+#                         media modules
+#
+##########################################################################
+TARGET_WITH_A9_MEDIA_MODULES := true
+
 #kernel version kernel
 TARGET_BUILD_KERNEL_USING_14_5.15 ?= true
 
