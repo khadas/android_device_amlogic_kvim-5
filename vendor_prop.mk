@@ -87,11 +87,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.camhal.usbsensor.use.dewarp=false
 
-ifneq ($(BOARD_COMPILE_HDMITX_ONLY), true)
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.vendor.hwc.default.config=false
-endif
-
 # 8K support
 PRODUCT_PROPERTY_OVERRIDES += \
     media.resolution.limit.32bit=8192
