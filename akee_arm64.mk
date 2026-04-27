@@ -528,6 +528,7 @@ TARGET_DTS_VERSION ?= dtshd
 
 TARGET_INSTALL_DOLBY_MS12_V2 :=true
 
+TARGET_BUILD_IPSP := true
 #################################################################################
 #
 #  DEFAULT LOWMEMORYKILLER CONFIG
