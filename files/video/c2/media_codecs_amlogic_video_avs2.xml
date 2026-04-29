@@ -81,8 +81,8 @@ Only the three quirks included above are recognized at this point:
             <Limit name="size" min="96x96" max="4096x4096" />
             <Limit name="alignment" value="2x2" />
             <Limit name="block-size" value="16x16" />
-            <Limit name="block-count" range="1-34816" /> <!-- max 4096x2176 -->
-            <Limit name="blocks-per-second" min="1" max="1044480" />
+            <Limit name="block-count" range="1-36864" /> <!-- max 4096x2304 -->
+            <Limit name="blocks-per-second" range="1-4423680" />
             <Limit name="bitrate" range="1-300000000" />
             <Feature name="dynamic-color-aspects" required="true"/>
             <Feature name="adaptive-playback" />

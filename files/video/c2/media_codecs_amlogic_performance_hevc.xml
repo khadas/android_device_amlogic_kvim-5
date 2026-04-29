@@ -23,10 +23,10 @@
             <Limit name="measured-frame-rate-1280x720" range="248-248" />
             <Limit name="measured-frame-rate-1920x1080" range="260-263" />
             <Limit name="measured-frame-rate-3840x2160" range="121-122" />
-            <Limit name="performance-point-3840x2160" range="60-60" />
+            <Limit name="performance-point-3840x2160" range="120-120" />
         </MediaCodec>
         <MediaCodec name="c2.amlogic.hevc.decoder.secure" type="video/hevc" update="true">
-            <Limit name="performance-point-3840x2160" range="60-60" />
+            <Limit name="performance-point-3840x2160" range="120-120" />
         </MediaCodec>
     </Decoders>
 </Included>
