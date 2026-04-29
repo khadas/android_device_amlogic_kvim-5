@@ -17,6 +17,9 @@ on post-fs-data
                 amlcam.ko amlsens.ko adla_core.ko
 
 on boot
+    write /sys/module/decoder_common/parameters/v4lvideo_add_di 0
+    write /sys/module/aml_media/parameters/dim_post_num 5
+    write /sys/class/di_process/di_proc_enable 1
     write /sys/module/decoder_common/parameters/debug_vdetect 0
     write /sys/class/vdetect/tv_add_vdetect 0
     write /sys/module/amvdec_vp9/parameters/max_buf_num 12
