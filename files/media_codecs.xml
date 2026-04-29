@@ -88,6 +88,7 @@ Only the three quirks included above are recognized at this point:
     <Include href="media_codecs_amlogic_video_wmv3.xml"/>
     <Include href="media_codecs_amlogic_video_avs.xml"/>
     <Include href="media_codecs_amlogic_video_avs2.xml"/>
+    <Include href="media_codecs_amlogic_video_avs3.xml"/>
     <!-- aml sw jpeg decoder -->
     <Include href="media_codecs_amlogic_video_jpeg_sw.xml"/>
     <!-- dolby vision -->

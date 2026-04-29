@@ -235,3 +235,23 @@ else ifeq ($(TARGET_VENDOR_MEDIA_AVS2_SUPPORT), false)
 else
     TARGET_VENDOR_AVS2_C2_SUPPORT ?= true
 endif
+
+#########################################################################
+#
+#                     media avs3
+#
+#########################################################################
+TARGET_VENDOR_MEDIA_AVS3_SUPPORT := true
+
+#########################################################################
+#
+#                     Codec2 avs3
+#
+#########################################################################
+ifeq ($(TARGET_VENDOR_MEDIA_AVS3_SUPPORT), true)
+    TARGET_VENDOR_AVS3_C2_SUPPORT := true
+else ifeq ($(TARGET_VENDOR_MEDIA_AVS3_SUPPORT), false)
+    TARGET_VENDOR_AVS3_C2_SUPPORT := false
+else
+    TARGET_VENDOR_AVS3_C2_SUPPORT ?= true
+endif

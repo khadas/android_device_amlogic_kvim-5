@@ -225,6 +225,13 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     device/amlogic/$(PRODUCT_DIR)/files/video/c2/media_codecs_amlogic_performance_avs2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_amlogic_performance_avs2.xml
 endif
+#for avs3 xml
+ifeq ($(TARGET_VENDOR_AVS3_C2_SUPPORT), true)
+PRODUCT_COPY_FILES += \
+    device/amlogic/$(PRODUCT_DIR)/files/video/c2/media_codecs_amlogic_video_avs3.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_amlogic_video_avs3.xml
+PRODUCT_COPY_FILES += \
+    device/amlogic/$(PRODUCT_DIR)/files/video/c2/media_codecs_amlogic_performance_avs3.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_amlogic_performance_avs3.xml
+endif
 
 #for ext soft dec xml
 PRODUCT_COPY_FILES += \
