@@ -87,5 +87,17 @@ Only the three quirks included above are recognized at this point:
             <Feature name="dynamic-color-aspects" required="true"/>
             <Feature name="adaptive-playback" />
         </MediaCodec>
+        <MediaCodec name="c2.amlogic.avs2.decoder.secure" type="video/avs2" >
+            <Alias name="OMX.amlogic.avs2.decoder.awesome2.secure" />
+            <Limit name="size" min="96x96" max="4096x4096" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="block-count" range="1-36864" /> <!-- max 4096x2304 -->
+            <Limit name="blocks-per-second" range="1-4423680" />
+            <Limit name="bitrate" range="1-300000000" />
+            <Feature name="secure-playback" required="true" />
+            <Feature name="dynamic-color-aspects" required="true"/>
+            <Feature name="adaptive-playback" />
+        </MediaCodec>
     </Decoders>
 </Included>

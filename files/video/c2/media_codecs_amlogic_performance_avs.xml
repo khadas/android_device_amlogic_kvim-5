@@ -19,5 +19,8 @@
         <MediaCodec name="c2.amlogic.avs.decoder" type="video/avs" update="true">
             <Limit name="performance-point-1920x1080" range="120-120" />
         </MediaCodec>
+        <MediaCodec name="c2.amlogic.avs.decoder.secure" type="video/avs" update="true">
+            <Limit name="performance-point-1920x1080" range="120-120" />
+        </MediaCodec>
     </Decoders>
 </Included>
