@@ -591,7 +591,7 @@ include $(wildcard vendor/amlogic/common/pre_submit_for_google/Android.mk)
 include $(wildcard vendor/amlogic/common/auto_patch/Android.mk)
 
 #ISP
-PRODUCT_PACKAGES += libispaml
+PRODUCT_PACKAGES += libisp5aml
 
 #CVE
 PRODUCT_PACKAGES += libcvev2
