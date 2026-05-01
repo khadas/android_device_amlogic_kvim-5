@@ -85,7 +85,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     vendor.tv.need.preview_window=false
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    vendor.camhal.usbsensor.use.dewarp=true
+    vendor.camhal.usbsensor.use.dewarp=false
 
 ifneq ($(BOARD_COMPILE_HDMITX_ONLY), true)
 PRODUCT_PROPERTY_OVERRIDES += \
