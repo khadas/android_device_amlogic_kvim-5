@@ -6,7 +6,7 @@ on early-init && property:ro.boot.rc_level=*
 on early-init
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -d /vendor/lib/modules \
         amlogic-audio-utils.ko amlogic-crypto-dma aml-dvb.ko amlogic-dvb-demux.ko \
-        aml_uvm.ko aml_media.ko mali.ko
+        aml_uvm.ko aml_media.ko protected_memory_allocator.ko mali.ko
 
 on init
     write /proc/sys/vm/swappiness 100
