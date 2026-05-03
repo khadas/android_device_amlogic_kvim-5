@@ -146,7 +146,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
 ##########################################################################
 VENDOR_MEDIA_CODEC2_SUPPORT := true
 VENDOR_MEDIA_CODEC2_USE_AIDL := true
-VENDOR_ENCODER_SUPPORT_WAVE521 := true
+VENDOR_ENCODER_SUPPORT_TAHOE := true
 
 #########################################################################
 #
