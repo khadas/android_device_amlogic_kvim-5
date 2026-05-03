@@ -85,7 +85,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     vendor.tv.need.preview_window=false
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    vendor.camhal.usbsensor.use.dewarp=false
+    vendor.camhal.usbsensor.use.dewarp=true
 
 # 8K support
 PRODUCT_PROPERTY_OVERRIDES += \
