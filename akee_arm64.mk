@@ -450,9 +450,23 @@ include device/amlogic/common/audio.mk
 #
 #########################################################################
 BOARD_GDC_LIB := true
+USE_DEWARP_V2 := true
 
 ifeq ($(BOARD_GDC_LIB),true)
 PRODUCT_PACKAGES += libgdc libdewarp
+DEWARP_DIR := vendor/amlogic/common/system/libgdc/dewarp
+DEWARP_PATCHED := $(DEWARP_DIR)/.dewarp_patched_v2
+ifeq ($(USE_DEWARP_V2),true)
+ifeq (,$(wildcard $(DEWARP_PATCHED)))
+$(shell cp -f \
+    $(DEWARP_DIR)/lib_v2/32/libdewarp.so \
+    $(DEWARP_DIR)/lib/32/libdewarp.so)
+$(shell cp -f \
+    $(DEWARP_DIR)/lib_v2/64/libdewarp.so \
+    $(DEWARP_DIR)/lib/64/libdewarp.so)
+$(shell touch $(DEWARP_PATCHED))
+endif
+endif
 endif
 
 # GDC firmware algorithm(kernel module) support, for dynamic calculation and loading.
