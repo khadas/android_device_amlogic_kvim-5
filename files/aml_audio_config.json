@@ -1,4 +1,4 @@
-{
+i{
     "?_Dolby_MS12_Audio_Config": "Sound UI decides whether to create DAP instance",
     "Dolby_MS12_Audio_Config": "z",
     "?_Dolby_DRC_Audio_Config": "Sound UI decides whether to display Dolby DRC UI",
@@ -35,6 +35,7 @@
 
     "?_fixed_configurations": "The following configuration using fixed value",
     "HDMITX_Src_Select": 3,
+    "HDMITX_HBR_Src_Select": 4,
     "Audio_Process_BitWidth": 32,
 
     "?_Usb_Karaoke_Enable": "Config of enable/disable usb mic karaoke(global mic) feature",
