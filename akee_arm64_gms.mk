@@ -594,7 +594,7 @@ include $(wildcard vendor/amlogic/common/auto_patch/Android.mk)
 PRODUCT_PACKAGES += libispaml
 
 #CVE
-PRODUCT_PACKAGES += libcve
+PRODUCT_PACKAGES += libcvev2
 
 #########################################################################
 #

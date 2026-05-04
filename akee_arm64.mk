@@ -692,7 +692,7 @@ ifeq ($(CAMERA_DPTZ),true)
 PRODUCT_PACKAGES += libnnsdk
 endif
 #CVE
-PRODUCT_PACKAGES += libcve
+PRODUCT_PACKAGES += libcvev2
 
 #Camera2
 ifeq ($(BOARD_COMPILE_ATV), true)
