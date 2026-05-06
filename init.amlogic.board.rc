@@ -17,7 +17,7 @@ on early-fs
 on post-fs-data
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -d /vendor/lib/modules \
                 amlcam.ko amlsens.ko adla_core.ko
-
+    exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/insmod /vendor/lib/sl_hdr.ko
 on boot
     write /sys/block/zram0/comp_algorithm amfc
     write /sys/module/decoder_common/parameters/v4lvideo_add_di 0
