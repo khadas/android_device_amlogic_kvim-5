@@ -19,8 +19,8 @@ on post-fs
 
 on post-fs-data
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -d /vendor/lib/modules \
-                amlogic-imx290.ko amlogic-isp5-csi.ko \
-                amlogic-isp5-adap.ko amlogic-isp5.ko \
+                amlogic-imx290.ko amlogic-imx415.ko amlogic-ov13855.ko amlogic-ov51a40.ko \
+                amlogic-isp5-csi.ko amlogic-isp5-adap.ko amlogic-isp5.ko \
                 adla_core.ko
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/insmod /vendor/lib/sl_hdr.ko
 on boot
