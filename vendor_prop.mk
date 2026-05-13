@@ -120,3 +120,14 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     bionic.linker.16kb.app_compat.enabled=true \
     pm.16kb.app_compat.disabled=false
+
+#droidtvsettings modelist
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.extended.mode.enable=1 \
+    vendor.extended.mode.display_ids=0
+else
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.extended.mode.enable=1 \
+    vendor.extended.mode.display_ids=1
+endif
