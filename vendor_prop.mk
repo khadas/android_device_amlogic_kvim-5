@@ -79,7 +79,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 #    ro.media.camera_preview.usemjpeg=1
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.vendor.camera_mipi.faceback=true
+    vendor.camera.pipeline.enable=true \
+    ro.vendor.mipicamera.iobuffer=3 \
+    ro.vendor.camera_mipi.device0.faceback=true \
+    ro.vendor.camera_mipi.device1.faceback=false
 
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.media.hdmi.vdin.enable=false \
