@@ -304,6 +304,7 @@ PRODUCT_COPY_FILES += \
 #
 ########################################################################
 # akee has NN
+BOARD_ADLA_SERVICE_ENABLE := true
 $(call inherit-product, vendor/amlogic/common/adla_lib/adla.mk)
 
 
