@@ -33,6 +33,16 @@ TARGET_BUILD_TABLET := true
  # akee use new selinux
 TARGET_SELINUX_LEGACY := false
 
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+# build as mbox
+TARGET_BUILD_TABLET := false
+IS_MULTIDISPLAY := false
+PRODUCT_SUPPORT_CEC_EARC := false
+else
+TARGET_BUILD_TABLET := true
+IS_MULTIDISPLAY := true
+endif
+
 ########################################################################
 # put ms12 ddp dtshd dovi related to oem partitions.
 ########################################################################
@@ -275,12 +285,15 @@ endif
 ifeq ($(TARGET_BUILD_TABLET),true)
 $(call inherit-product, device/amlogic/common/products/tablet/product_tablet.mk)
 else
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+$(call inherit-product, device/amlogic/common/products/mbox/product_mbox.mk)
+else
 $(call inherit-product, device/amlogic/common/products/tv/product_tv.mk)
+endif
 endif
 $(call inherit-product, device/amlogic/$(PRODUCT_DIR)/device.mk)
 $(call inherit-product, device/amlogic/$(PRODUCT_DIR)/vendor_prop.mk)
 $(call inherit-product-if-exists, vendor/amlogic/$(PRODUCT_DIR)/device-vendor.mk)
-
 #add feature mediashell.vp9_mirror
 PRODUCT_COPY_FILES += \
     device/amlogic/$(PRODUCT_DIR)/permissions/com.google.android.apps.mediashell.vp9_mirror.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/com.google.android.apps.mediashell.vp9_mirror.xml
@@ -324,7 +337,11 @@ PRODUCT_MANUFACTURER := Amlogic
 ifeq ($(TARGET_BUILD_TABLET),true)
 PRODUCT_TYPE := tablet
 else
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+PRODUCT_TYPE := mbox
+else
 PRODUCT_TYPE := tv
+endif
 endif
 
 WITH_LIBPLAYER_MODULE := false

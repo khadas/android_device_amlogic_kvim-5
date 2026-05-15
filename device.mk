@@ -305,7 +305,12 @@ PRODUCT_COPY_FILES += \
 ifneq ($(TARGET_BUILD_TABLET), true)
 # setup dalvik vm configs.
 $(call inherit-product, frameworks/native/build/tablet-7in-hdpi-1024-dalvik-heap.mk)
+
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+$(call inherit-product, device/amlogic/common/products/mbox/akee/device.mk)
+else
 $(call inherit-product, device/amlogic/common/products/tv/akee/device.mk)
+endif
 else
 # setup dalvik vm configs.
 $(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)

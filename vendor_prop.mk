@@ -28,12 +28,17 @@ endif
 # vendor_prop.mk defines the default prop values.
 # if change the default values, need define prop above.
 
-ifneq ($(TARGET_BUILD_TABLET), true)
+ifeq ($(TARGET_BUILD_TABLET), true)
+$(call inherit-product, device/amlogic/common/products/tablet/akee/vendor_prop.mk)
+else
 PRODUCT_VENDOR_PROPERTIES += \
     ro.oem.key1=ATV00100025
-$(call inherit-product, device/amlogic/common/products/tv/akee/vendor_prop.mk)
+
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+$(call inherit-product, device/amlogic/common/products/mbox/akee/vendor_prop.mk)
 else
-$(call inherit-product, device/amlogic/common/products/tablet/akee/vendor_prop.mk)
+$(call inherit-product, device/amlogic/common/products/tv/akee/vendor_prop.mk)
+endif
 endif
 
 #
@@ -113,9 +118,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 endif
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.media.c2.vdec.enable_avbcd=true
-# Default enable external display in t7 tv
-PRODUCT_PROPERTY_OVERRIDES += \
-    persist.sys.display.enable_on_connect.external=true
 
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     bionic.linker.16kb.app_compat.enabled=true \
@@ -130,4 +132,7 @@ else
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.extended.mode.enable=1 \
     vendor.extended.mode.display_ids=1
+# Default enable external display
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.sys.display.enable_on_connect.external=true
 endif

@@ -37,6 +37,8 @@ TARGET_BUILD_TABLET := true
  # akee use new selinux
 TARGET_SELINUX_LEGACY := false
 
+IS_MULTIDISPLAY := true
+
 ########################################################################
 # put ms12 ddp dtshd dovi related to oem partitions.
 ########################################################################
