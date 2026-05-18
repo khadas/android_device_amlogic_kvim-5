@@ -37,3 +37,5 @@ genfscon sysfs /devices/platform/fd000000.avalon/ctx_mem_pool_size              
 genfscon sysfs /devices/platform/fd000000.avalon/mem_pool_size                          u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/fd000000.avalon/ctx_lp_mem_pool_size                   u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/fd000000.avalon/gpuinfo                                u:object_r:sysfs_gpu:s0
+
+genfscon sysfs /devices/platform/ff500000.amhdmitx                                      u:object_r:sysfs_display:s0
