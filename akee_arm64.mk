@@ -171,6 +171,18 @@ VENDOR_MEDIA_CODEC2_SUPPORT := true
 VENDOR_MEDIA_CODEC2_USE_AIDL := true
 VENDOR_ENCODER_SUPPORT_TAHOE := true
 
+ifeq ($(VENDOR_ENCODER_SUPPORT_TAHOE),true)
+$(shell cp -f vendor/amlogic/common/libencoder/a9/lib/lib_encoder_media_process.so \
+	      vendor/amlogic/common/libencoder/lib/ 2>/dev/null || true)
+$(shell cp -f vendor/amlogic/common/libencoder/a9/lib64/lib_encoder_media_process.so \
+	      vendor/amlogic/common/libencoder/lib64/ 2>/dev/null || true)
+$(shell cp -f vendor/amlogic/common/libencoder/a9/lib/lib_amvenc.so \
+	      vendor/amlogic/common/libencoder/lib/ 2>/dev/null || true)
+$(shell cp -f vendor/amlogic/common/libencoder/a9/lib64/lib_amvenc.so \
+	      vendor/amlogic/common/libencoder/lib64/ 2>/dev/null || true)
+endif
+
+
 #########################################################################
 #
 #                          DV
