@@ -1,0 +1,46 @@
+{
+    "?_Dolby_MS12_Audio_Config": "Sound UI decides whether to create DAP instance",
+    "Dolby_MS12_Audio_Config": "z",
+    "?_Dolby_DRC_Audio_Config": "Sound UI decides whether to display Dolby DRC UI",
+    "Dolby_DRC_Audio_Config": 0,
+    "?_Force_DDP_Config": "Sound UI decides whether to display Force DDP UI",
+    "Force_DDP_Config": 0,
+    "?_Passthrough_Audio_Config": "Sound UI decides whether to display passthrough selection",
+    "Passthrough_Audio_Config": 0,
+
+    "?_Dts_Virtualx_Audio_Config": "Sound UI decides whether to create Virtualx instance",
+    "Dts_Virtualx_Audio_Config": 1,
+    "?_Dts_DRC_Audio_Config": "Sound UI decides whether to display DTS DRC UI",
+    "Dts_DRC_Audio_Config": 1,
+
+    "?_Effect_EQ_Audio_Config": "Sound UI decides whether to create PEQ instance",
+    "Effect_EQ_Audio_Config": 1,
+    "?_Effect_Balance_Audio_Config": "Sound UI decides whether to create Balance instance",
+    "Effect_Balance_Audio_Config": 1,
+    "?_Effect_TrebleBass_Audio_Config": "Sound UI decides whether to create TrebleBass instance",
+    "Effect_TrebleBass_Audio_Config": 0,
+    "?_Effect_VirtualSurround_Audio_Config": "Sound UI decides whether to create VS instance",
+    "Effect_VirtualSurround_Audio_Config": 0,
+    "?_Effect_DPE_Audio_Config": "Sound UI decides whether to create DPE instance",
+    "Effect_DPE_Audio_Config": 0,
+
+    "?_Audio_Latency_Config": "Sound UI decides whether to display Audio Latency debug UI",
+    "Audio_Latency_Config": 0,
+    "?_Engineer_Mode_Audio_Config": "Sound UI decides whether to display audio engineer mode UI",
+    "Engineer_Mode_Audio_Config": 0,
+
+    "?_ai_audio_configurations": "The following configuration is related to AI",
+    "Effect_Ai_Aq_Config": 0,
+    "Effect_Ai_De_Config": 0,
+
+    "?_fixed_configurations": "The following configuration using fixed value",
+    "HDMITX_Src_Select": 3,
+    "HDMITX_HBR_Src_Select": 4,
+    "Audio_Process_BitWidth": 32,
+    "?_Usb_Karaoke_Enable": "Config of enable/disable usb mic karaoke(global mic) feature",
+    "Usb_Karaoke_Enable": 1,
+
+    "?_Global_Mic_Device_Type_Config": "Sound UI decides whether and how to display global mic UI",
+    "Global_Mic_Device_Type_Config": 1
+}
+

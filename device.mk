@@ -264,8 +264,15 @@ endif
 #
 #########################################################################
 PRODUCT_COPY_FILES += \
-    device/amlogic/$(PRODUCT_DIR)/files/audio_effects.conf:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.conf \
+    device/amlogic/$(PRODUCT_DIR)/files/audio_effects.conf:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.conf
+
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+PRODUCT_COPY_FILES += \
+    device/amlogic/$(PRODUCT_DIR)/files/mixer_paths_hdmitx_only.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml
+else
+PRODUCT_COPY_FILES += \
     device/amlogic/$(PRODUCT_DIR)/files/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml
+endif
 
 # Power hint config
 PRODUCT_COPY_FILES += \
