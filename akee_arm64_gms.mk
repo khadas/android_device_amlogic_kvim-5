@@ -150,6 +150,18 @@ VENDOR_MEDIA_CODEC2_SUPPORT := true
 VENDOR_MEDIA_CODEC2_USE_AIDL := true
 VENDOR_ENCODER_SUPPORT_TAHOE := true
 
+ifeq ($(VENDOR_ENCODER_SUPPORT_TAHOE),true)
+$(shell cp -f vendor/amlogic/common/libencoder/a9/lib/lib_encoder_media_process.so \
+	      vendor/amlogic/common/libencoder/lib/ 2>/dev/null || true)
+$(shell cp -f vendor/amlogic/common/libencoder/a9/lib64/lib_encoder_media_process.so \
+	      vendor/amlogic/common/libencoder/lib64/ 2>/dev/null || true)
+$(shell cp -f vendor/amlogic/common/libencoder/a9/lib/lib_amvenc.so \
+	      vendor/amlogic/common/libencoder/lib/ 2>/dev/null || true)
+$(shell cp -f vendor/amlogic/common/libencoder/a9/lib64/lib_amvenc.so \
+	      vendor/amlogic/common/libencoder/lib64/ 2>/dev/null || true)
+endif
+
+
 #########################################################################
 #
 #                          DV
@@ -200,7 +212,8 @@ PRODUCT_AAPT_PREF_CONFIG :=
 #                            ADLA
 #
 ########################################################################
-# akee_400 has NN
+# akee has NN
+BOARD_ADLA_SERVICE_ENABLE := true
 $(call inherit-product, vendor/amlogic/common/adla_lib/adla.mk)
 
 #########################################################################
@@ -236,7 +249,7 @@ BOARD_WIDEVINE_TA_PATH := vendor/amlogic/
 
 OTA_UP_PART_NUM_CHANGED := false
 
-PLATFORM_TDK_VERSION := 38
+PLATFORM_TDK_VERSION := 44
 BOARD_AML_SOC_TYPE ?= A311Y3
 BOARD_AML_TDK_KEY_PATH := device/amlogic/common/tdk_keys/
 BUILD_WITH_AVB := true
@@ -276,11 +289,11 @@ endif
 
 ifneq ($(filter T U B,$(LAUNCH_VERSION)),)
 ifneq ($(KERNEL_A32_SUPPORT),true)
-#ifeq ($(TARGET_BUILD_KERNEL_VERSION),6.12)
-#BOARD_PREBUILT_BOOTIMAGE := device/amlogic/akee-kernel/6.12/gki/boot-lz4.img
-#else
-#BOARD_PREBUILT_BOOTIMAGE := device/amlogic/akee-kernel/5.15/gki/boot-lz4.img
-#endif
+ifeq ($(TARGET_BUILD_KERNEL_VERSION),6.12)
+BOARD_PREBUILT_BOOTIMAGE := device/amlogic/akee-kernel/6.12/gki/boot-lz4.img
+else
+BOARD_PREBUILT_BOOTIMAGE := device/amlogic/akee-kernel/5.15/gki/boot-lz4.img
+endif
 TARGET_NO_KERNEL := true
 BOARD_AVB_BOOT_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
 BOARD_AVB_BOOT_ALGORITHM := SHA256_RSA4096
@@ -299,6 +312,7 @@ BOARD_USES_ODM_DLKMIMAGE := true
 BOARD_USES_SYSTEM_DLKMIMAGE := true
 
 ifeq ($(AB_OTA_UPDATER),true)
+AB_OTA_PARTITIONS := $(filter-out boot,$(AB_OTA_PARTITIONS))
 BUILDING_VENDOR_BOOT_IMAGE ?= true
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
@@ -311,7 +325,7 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 #PRODUCT_BUILD_SECURE_BOOT_IMAGE_DIRECTLY := true
 ifeq ($(PRODUCT_BUILD_SECURE_BOOT_IMAGE_DIRECTLY),true)
 PRODUCT_AML_SECUREBOOT_USERKEY := ./bootloader/uboot-repo/bl33/board/v2019/amlogic/akee_pxp_v1/aml-user-key.sig
-PRODUCT_AML_SECUREBOOT_SIGNTOOL := ./bootloader/uboot-repo/fip/akee/aml_encrypt_akee
+PRODUCT_AML_SECUREBOOT_SIGNTOOL := ./bootloader/uboot-repo/fip/a9/aml_encrypt_a9
 PRODUCT_AML_SECUREBOOT_SIGNBOOTLOADER := $(PRODUCT_AML_SECUREBOOT_SIGNTOOL) --bootsig \
                                          --amluserkey $(PRODUCT_AML_SECUREBOOT_USERKEY) \
                                          --aeskey enable
