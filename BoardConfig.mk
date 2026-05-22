@@ -208,6 +208,9 @@ include hardware/amlogic/hwcomposer/hwcomposer.device.mk
 
 include hardware/amlogic/camera/v3/camera.device.mk
 
+#DSP
+NUM_DSP := 1
+
 # Camera
 USE_CAMERA_STUB := false
 BOARD_HAVE_FRONT_CAM := false
