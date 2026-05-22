@@ -659,7 +659,11 @@ include device/amlogic/common/gpu/krake-user-arm64.mk
 ifeq ($(TARGET_BUILD_TABLET),true)
 include device/amlogic/common/products/tablet/akee/akee.mk
 else
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+include device/amlogic/common/products/mbox/akee/akee.mk
+else
 include device/amlogic/common/products/tv/akee/akee.mk
+endif
 endif
 
 ########################################################################
