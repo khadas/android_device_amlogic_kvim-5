@@ -58,6 +58,12 @@ on property:sys.boot_completed=1
     write /dev/cpuset/restricted/cpus 4-5
     write /proc/sys/kernel/sched_util_clamp_min_rt_default 260
 
+#enable sideband
+on property:sys.boot_completed=1
+    write /sys/class/vpu/sideband_block_device 0x1013
+    write /sys/class/vpu/sideband_level  "7 4"
+    write  /sys/class/vpu/sideband_en "1 1"
+
 on property:sys.boot_completed=1 && property:wifi.interface=* && property:sys.wifitracing.started=1
     chmod 755 /sys/kernel/tracing
 
