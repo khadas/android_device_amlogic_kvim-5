@@ -793,3 +793,11 @@ ifeq (,$(filter eng, $(TARGET_BUILD_VARIANT)))
 PRODUCT_DISABLE_SCUDO := true
 MALLOC_LOW_MEMORY := true
 endif
+
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.hdmi.cec_device_types=playback_device \
+    ro.hdmi.device_type=4 \
+    ro.vendor.hdmi.auto_otp=true \
+    ro.config.media_vol_steps=25
+endif
