@@ -14,12 +14,11 @@
    <ctl name="AMP1 Master Mute" value="1" />
   </path>
 
-  <path name="hdmi_arc">
-   <ctl name="HDMI ARC Switch" value="1" />
+  <path name="hdmi_off">
+   <ctl name="Audio hdmi-out mute" value="1" />
   </path>
-
-  <path name="hdmi_arc_off">
-   <ctl name="HDMI ARC Switch" value="0" />
+  <path name="hdmi">
+   <ctl name="Audio hdmi-out mute" value="0" />
   </path>
 
   <path name="spdif_on">
