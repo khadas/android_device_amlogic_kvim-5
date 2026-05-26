@@ -772,7 +772,9 @@ $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk
 ##                          Turbowhiteboard
 #
 #########################################################################
+ifneq ($(BOARD_COMPILE_HDMITX_ONLY), true)
 include vendor/amlogic/reference/prebuilt/TurboWhiteboard/whiteboard.device.mk
+endif
 
 #Tvdata config
 ifeq ($(LAUNCH_VERSION),B)
