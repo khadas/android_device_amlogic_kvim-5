@@ -160,7 +160,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # enable codec2 realloc buffer
 PRODUCT_PROPERTY_OVERRIDES += \
    vendor.media.c2.vdec.clear.out.buf_realloc=true
-   
+
 # add prop for google video layer screencap to save 16MB memory
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.media.c2.vdec.high_perf_screenshot=true
+
+# multiple secure playback
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.media.c2.vdec.inst.max_num_secure=9

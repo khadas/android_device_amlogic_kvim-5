@@ -104,7 +104,7 @@ Only the three quirks included above are recognized at this point:
             <Feature name="secure-playback" required="true" />
             <Feature name="detached-surface" />
             <Feature name="dynamic-color-aspects" required="true"/>
-            <Limit name="concurrent-instances" max="2" />
+            <Limit name="concurrent-instances" max="9" />
         </MediaCodec>
  </Decoders>
 </Included>
