@@ -2,7 +2,7 @@ import /vendor/etc/init/hw/init.amlogic.tb_detect.rc
 on early-init
     loglevel 7
 on early-init && property:ro.boot.rc_level=*
-    loglevel 7
+    loglevel ${ro.boot.rc_level}
 on early-init
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -d /vendor/lib/modules \
         amlogic-audio-utils.ko amlogic-crypto-dma aml-dvb.ko amlogic-dvb-demux.ko \
