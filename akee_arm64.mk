@@ -806,6 +806,13 @@ PRODUCT_PACKAGES += \
     android.hardware.tv.hdmi.earc-service.droidlogic
 endif
 
+# Hdmi Input Switch Hal
+PRODUCT_SUPPORT_HDMI_INPUT_SWITCH?=true
+ifeq ($(PRODUCT_SUPPORT_HDMI_INPUT_SWITCH), true)
+PRODUCT_PACKAGES += \
+    vendor.amlogic.hardware.hdmi.inputswitch-service.droidlogic
+endif
+
 # Disable Scudo outside of eng builds to save RAM.
 ifeq (,$(filter eng, $(TARGET_BUILD_VARIANT)))
 PRODUCT_DISABLE_SCUDO := true
