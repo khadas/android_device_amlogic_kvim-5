@@ -39,3 +39,20 @@ genfscon sysfs /devices/platform/fd000000.avalon/ctx_lp_mem_pool_size           
 genfscon sysfs /devices/platform/fd000000.avalon/gpuinfo                                u:object_r:sysfs_gpu:s0
 
 genfscon sysfs /devices/platform/ff500000.amhdmitx                                      u:object_r:sysfs_display:s0
+
+# vts required wakeup labeled to sysfs_wakeup, for SOC specific device
+genfscon sysfs /devices/platform/soc/fe498000.ethernet/wakeup                           u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/ffa08000.rtc/wakeup                                    u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/ffa08000.rtc/rtc/rtc0/alarmtimer.4.auto/wakeup         u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ffa00000.bus/ffa0e300.i2c/i2c-3/3-0022/wakeup      u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/ffa14080.ir/wakeup                                     u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/ffa16000.aocec/wakeup4                                 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ffa00000.bus/ffac0000.sed/wakeup                   u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/fe350000.hifidsp0/wakeup                               u:object_r:sysfs_wakeup:s0
+
+# VTS requires network interfaces under /sys/class/net/ to be labeled as sysfs_net.
+# The Android framework handles common modules correctly, but SOC-specific interfaces
+# (like built-in ethernet) fall back to the generic 'sysfs' label and fail the test.
+# Note: 'genfscon' does not support regex pattern matching, so we must specify the
+# exact prefix path below instead of using a generic rule.
+genfscon sysfs /devices/platform/soc/fe498000.ethernet/net                              u:object_r:sysfs_net:s0
