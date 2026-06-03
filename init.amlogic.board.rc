@@ -206,5 +206,13 @@ on property:ro.boot.connector2_type=EDP_A
 on property:ro.boot.connector2_type=EDP_B
     setprop persist.vendor.hwc.connector-2 "EDP-B"
 
+service vendor.sensors-hal-multihal /vendor/bin/hw/android.hardware.sensors-service.multihal
+    class hal
+    user system
+    group system wakelock context_hub input uhid
+    task_profiles ServiceCapacityLow
+    capabilities BLOCK_SUSPEND
+    rlimit rtprio 10 10
+
 on init
     start console
