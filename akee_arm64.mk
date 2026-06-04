@@ -367,7 +367,7 @@ BOARD_DM_TIMEOUT ?= true
 
 TARGET_USE_AML_EROFS_TOOL := true
 
-ifneq ($(filter T U B,$(LAUNCH_VERSION)),)
+ifneq ($(filter T U V B,$(LAUNCH_VERSION)),)
 TARGET_GPT_PART ?= true
 BUILDING_INIT_BOOT_IMAGE ?= true
 
@@ -375,7 +375,7 @@ BUILDING_INIT_BOOT_IMAGE ?= true
 HWC_ENABLE_AIDL := true
 endif
 
-ifeq ($(LAUNCH_VERSION),B)
+ifneq ($(filter V B,$(LAUNCH_VERSION)),)
 AML_GPT_PART := device/amlogic/akee/part_table_6_12.txt
 endif
 
@@ -392,7 +392,7 @@ TARGET_GPT_PART ?= true
 AML_GPT_PART := device/amlogic/akee/part_table_31.txt
 endif
 
-ifneq ($(filter T U B,$(LAUNCH_VERSION)),)
+ifneq ($(filter T U V B,$(LAUNCH_VERSION)),)
 ifneq ($(KERNEL_A32_SUPPORT),true)
 ifeq ($(TARGET_BUILD_KERNEL_VERSION),6.12)
 BOARD_PREBUILT_BOOTIMAGE := device/amlogic/akee-kernel/6.12/gki/boot-lz4.img
@@ -774,11 +774,13 @@ $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk
 #
 #########################################################################
 ifneq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+ifeq ($(LAUNCH_VERSION),B)
 include vendor/amlogic/reference/prebuilt/TurboWhiteboard/whiteboard.device.mk
+endif
 endif
 
 #Tvdata config
-ifeq ($(LAUNCH_VERSION),B)
+ifneq ($(filter V B,$(LAUNCH_VERSION)),)
 BOARD_USES_TVDATAIMAGE := true
 TVDATACONFIG_FILES := \
      device/amlogic/$(PRODUCT_DIR)/tvdata/*

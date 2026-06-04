@@ -19,6 +19,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 
 ifeq ($(LAUNCH_VERSION),B)
 PRODUCT_SHIPPING_API_LEVEL := 36
+else ifeq ($(LAUNCH_VERSION),V)
+PRODUCT_SHIPPING_API_LEVEL := 35
 else ifeq ($(LAUNCH_VERSION),U)
 PRODUCT_SHIPPING_API_LEVEL := 34
 else ifeq ($(LAUNCH_VERSION),T)
