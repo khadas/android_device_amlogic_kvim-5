@@ -61,62 +61,140 @@ TARGET_BOOTLOADER_BOARD_NAME := a9
 
 # Graphics & Display
 
-ifeq ($(PRODUCT_SUPPORT_4K_UI), true)
-BOARD_RESOLUTION_RATIO := 2160
 TARGET_APP_LAYER_USE_CONTINUOUS_BUFFER := true
-else
-TARGET_APP_LAYER_USE_CONTINUOUS_BUFFER := true
-endif
-
-#MESONHWC CONFIG
 USE_HWC2 := true
 
 # 1.device type [MID | MBOX | TV]
 ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
-HWC_DISPLAY_NUM := 1
 SYSTEMCONTROL_DISPLAY_TYPE := TV
 else
 SYSTEMCONTROL_DISPLAY_TYPE := MID
-HWC_DISPLAY_NUM := 2
-HWC_PIPELINE := dual
 endif
 
-ifeq ($(PRODUCT_SUPPORT_4K_UI), true)
-HWC_PRIMARY_FRAMEBUFFER_WIDTH := 3840
-HWC_PRIMARY_FRAMEBUFFER_HEIGHT := 2160
-#HWC_ENFORCES_MAX_REFRESH_RATE := 30.0
-SYSTEMCONTROL_UI_TYPE := UHD
-else
-HWC_PRIMARY_FRAMEBUFFER_WIDTH := 3840
-HWC_PRIMARY_FRAMEBUFFER_HEIGHT := 2160
-SYSTEMCONTROL_UI_TYPE := UHD
-endif
+# ============================================================
+# HDMI TX only
+#
+# HDMI is the only display and works as primary display.
+# ============================================================
+ifeq ($(BOARD_HWC_DISPLAY_TOPOLOGY), hdmi_only)
 
-ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+HWC_DISPLAY_NUM := 1
+
 HWC_PRIMARY_CONNECTOR_TYPE := hdmi-only
+
 HWC_ENABLE_PRIMARY_HOTPLUG := true
 HWC_ENABLE_SEAMLESS_MODE_SWITCH := true
 HWC_ENABLE_REAL_MODE := false
+
 HWC_PRIMARY_FRAMEBUFFER_WIDTH := 1920
 HWC_PRIMARY_FRAMEBUFFER_HEIGHT := 1080
-HWC_HDMI_FRAC_MODE := 2
-$(warning 'hdmi tx only will be set')
-else
-HWC_EXTEND_FRAMEBUFFER_WIDTH := 1920
-HWC_EXTEND_FRAMEBUFFER_HEIGHT := 1080
-HWC_PRIMARY_CONNECTOR_TYPE := VBYONE-A
-HWC_EXTEND_CONNECTOR_TYPE := HDMI-A
-HWC_DYNAMIC_SWITCH_VIU := false
-HWC_ENABLE_PRIMARY_HOTPLUG := false
-HWC_ENABLE_HAL_VIRTUALDISPLAY := false
-HWC_ENABLE_LOOPBACK_MIRROR_DISPLAY := true
-endif
 
 HWC_ENABLE_DRM_HOTPLUG_UEVENT := true
-HWC_ENABLE_PRE_DISPLAY_CALIBRATE := false
+
+HWC_HDMI_FRAC_MODE := 2
+
+$(warning HWC display topology: hdmi_only)
+
+# ============================================================
+# Panel only
+#
+# Panel is the only display and works as primary display.
+# ============================================================
+else ifeq ($(BOARD_HWC_DISPLAY_TOPOLOGY), panel_only)
+
+HWC_DISPLAY_NUM := 1
+
+HWC_PRIMARY_CONNECTOR_TYPE := VBYONE-A
+
+HWC_ENABLE_PRIMARY_HOTPLUG := false
+HWC_ENABLE_SEAMLESS_MODE_SWITCH := true
+HWC_ENABLE_REAL_MODE := true
+
+HWC_PRIMARY_FRAMEBUFFER_WIDTH := 3840
+HWC_PRIMARY_FRAMEBUFFER_HEIGHT := 2160
+
+$(warning HWC display topology: panel_only)
+
+
+# ============================================================
+# Dual display: panel primary + HDMI external
+#
+# Panel is primary display.
+# HDMI is external display.
+# ============================================================
+else ifeq ($(BOARD_HWC_DISPLAY_TOPOLOGY), panel_primary_hdmi_extend)
+
+HWC_DISPLAY_NUM := 2
+HWC_PIPELINE := dual
+
+HWC_PRIMARY_CONNECTOR_TYPE := VBYONE-A
+HWC_EXTEND_CONNECTOR_TYPE := HDMI-A
+
+HWC_PRIMARY_FRAMEBUFFER_WIDTH := 3840
+HWC_PRIMARY_FRAMEBUFFER_HEIGHT := 2160
+HWC_EXTEND_FRAMEBUFFER_WIDTH := 1920
+HWC_EXTEND_FRAMEBUFFER_HEIGHT := 1080
+
+HWC_ENABLE_PRIMARY_HOTPLUG := false
+HWC_ENABLE_REAL_MODE := false
+
+HWC_DYNAMIC_SWITCH_VIU := false
+HWC_ENABLE_HAL_VIRTUALDISPLAY := false
+HWC_ENABLE_LOOPBACK_MIRROR_DISPLAY := true
+
+HWC_ENABLE_DRM_HOTPLUG_UEVENT := true
+
+$(warning HWC display topology: panel_primary_hdmi_extend)
+
+
+# ============================================================
+# Dual display: HDMI primary + panel external
+#
+# HDMI is primary display.
+# Panel is external display.
+# ============================================================
+else ifeq ($(BOARD_HWC_DISPLAY_TOPOLOGY), hdmi_primary_panel_extend)
+
+HWC_DISPLAY_NUM := 2
+HWC_PIPELINE := dual
+
+HWC_PRIMARY_CONNECTOR_TYPE := HDMI-A
+HWC_EXTEND_CONNECTOR_TYPE := VBYONE-A
+
+HWC_PRIMARY_FRAMEBUFFER_WIDTH := 3840
+HWC_PRIMARY_FRAMEBUFFER_HEIGHT := 2160
+HWC_EXTEND_FRAMEBUFFER_WIDTH := 1920
+HWC_EXTEND_FRAMEBUFFER_HEIGHT := 1080
+
+HWC_ENABLE_PRIMARY_HOTPLUG := true
+HWC_ENABLE_SEAMLESS_MODE_SWITCH := true
+HWC_ENABLE_REAL_MODE := true
+
+HWC_DYNAMIC_SWITCH_VIU := false
+HWC_ENABLE_HAL_VIRTUALDISPLAY := false
+HWC_ENABLE_LOOPBACK_MIRROR_DISPLAY := false
+
+HWC_ENABLE_DRM_HOTPLUG_UEVENT := true
+
+HWC_HDMI_FRAC_MODE := 2
+
+$(warning HWC display topology: hdmi_primary_panel_extend)
+
+# ============================================================
+# Invalid topology fallback
+# This branch should never be reached because topology is checked above.
+# Keep it here to avoid silent misconfiguration.
+# ============================================================
+else
+
+$(error No matched HWC display topology: BOARD_HWC_DISPLAY_TOPOLOGY=$(BOARD_HWC_DISPLAY_TOPOLOGY))
+
+endif
+
 #HWC_ENABLE_SECURE_LAYER_PROCESS := true
 #HWC_DISABLE_CURSOR_PLANE := true
 #disable hwc uvm dettach
+HWC_ENABLE_PRE_DISPLAY_CALIBRATE := false
 HWC_UVM_DETTACH := false
 HWC_ENABLE_DEFAULT_HDR_CAPABILITIES := true
 HWC_ENABLE_WHITEBOARD_API := true

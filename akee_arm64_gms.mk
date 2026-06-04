@@ -37,6 +37,7 @@ TARGET_BUILD_TABLET := true
  # akee use new selinux
 TARGET_SELINUX_LEGACY := false
 
+BOARD_HWC_DISPLAY_TOPOLOGY := panel_primary_hdmi_extend
 IS_MULTIDISPLAY := true
 
 ########################################################################

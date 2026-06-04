@@ -35,11 +35,12 @@ TARGET_SELINUX_LEGACY := false
 
 ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
 # build as mbox
+BOARD_HWC_DISPLAY_TOPOLOGY ?= hdmi_only
 TARGET_BUILD_TABLET := false
 IS_MULTIDISPLAY := false
 PRODUCT_SUPPORT_CEC_EARC := false
 else
-TARGET_BUILD_TABLET := true
+BOARD_HWC_DISPLAY_TOPOLOGY ?= panel_primary_hdmi_extend
 IS_MULTIDISPLAY := true
 endif
 
