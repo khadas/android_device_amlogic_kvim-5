@@ -39,9 +39,11 @@ BOARD_HWC_DISPLAY_TOPOLOGY ?= hdmi_only
 TARGET_BUILD_TABLET := false
 IS_MULTIDISPLAY := false
 PRODUCT_SUPPORT_CEC_EARC := false
+PRODUCT_SUPPORT_4K_UI := false
 else
 BOARD_HWC_DISPLAY_TOPOLOGY ?= panel_primary_hdmi_extend
 IS_MULTIDISPLAY := true
+PRODUCT_SUPPORT_4K_UI := true
 endif
 
 ########################################################################
@@ -148,8 +150,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
         debug.sf.display_white_lists=ScreenRecorder:scrcpy:ScreenCapture-0
 
 NEED_ISP := true
-
-PRODUCT_SUPPORT_4K_UI := true
 
 PRODUCT_COPY_FILES += \
       device/amlogic/$(PRODUCT_DIR)/files/privapp_allowlist_android.ext.services.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp_allowlist_android.ext.services.xml
