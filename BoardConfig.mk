@@ -93,6 +93,8 @@ HWC_ENABLE_DRM_HOTPLUG_UEVENT := true
 
 HWC_HDMI_FRAC_MODE := 2
 
+BOARD_RESOLUTION_RATIO := 1080
+
 $(warning HWC display topology: hdmi_only)
 
 # ============================================================
@@ -112,6 +114,8 @@ HWC_ENABLE_REAL_MODE := true
 
 HWC_PRIMARY_FRAMEBUFFER_WIDTH := 3840
 HWC_PRIMARY_FRAMEBUFFER_HEIGHT := 2160
+
+BOARD_RESOLUTION_RATIO := 2160
 
 $(warning HWC display topology: panel_only)
 
@@ -143,6 +147,8 @@ HWC_ENABLE_HAL_VIRTUALDISPLAY := false
 HWC_ENABLE_LOOPBACK_MIRROR_DISPLAY := true
 
 HWC_ENABLE_DRM_HOTPLUG_UEVENT := true
+
+BOARD_RESOLUTION_RATIO := 2160
 
 $(warning HWC display topology: panel_primary_hdmi_extend)
 
@@ -177,6 +183,8 @@ HWC_ENABLE_LOOPBACK_MIRROR_DISPLAY := false
 HWC_ENABLE_DRM_HOTPLUG_UEVENT := true
 
 HWC_HDMI_FRAC_MODE := 2
+
+BOARD_RESOLUTION_RATIO := 2160
 
 $(warning HWC display topology: hdmi_primary_panel_extend)
 
