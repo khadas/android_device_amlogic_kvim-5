@@ -336,6 +336,10 @@ PRODUCT_BRAND := Amlogic
 PRODUCT_MODEL := akee
 PRODUCT_MANUFACTURER := Amlogic
 
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.soc.manufacturer=Amlogic \
+    ro.soc.model=AMLA311Y3
+
 ifeq ($(TARGET_BUILD_TABLET),true)
 PRODUCT_TYPE := tablet
 else
