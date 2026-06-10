@@ -33,6 +33,46 @@
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
+    },
+    {
+      "Name": "SystemBackgroundCpuSet",
+      "Path": "/dev/cpuset/system-background/cpus",
+      "Values": [
+        "0-7",
+        "0"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": false
+    },
+    {
+      "Name": "TopAppCpuSet",
+      "Path": "/dev/cpuset/top-app/cpus",
+      "Values": [
+        "0-7",
+        "1-7"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": false
+    },
+    {
+      "Name": "ForegroundCpuSet",
+      "Path": "/dev/cpuset/foreground/cpus",
+      "Values": [
+        "0-7",
+        "1-7"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": false
+    },
+    {
+      "Name": "WorkqueueCpumask",
+      "Path": "/sys/devices/virtual/workqueue/cpumask",
+      "Values": [
+        "ff",
+        "fe"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": false
     }
   ],
   "Actions": [
@@ -47,6 +87,42 @@
       "Node": "CPUScalingGovernor",
       "Duration": 3000,
       "Value": "performance"
+    },
+    {
+        "PowerHint": "GAME_LOADING",
+        "Node": "CPUScalingGovernor",
+        "Duration": 10000,
+        "Value": "performance"
+    },
+    {
+        "PowerHint": "GAME",
+        "Node": "CPUScalingGovernor",
+        "Duration": 0,
+        "Value": "performance"
+    },
+    {
+        "PowerHint": "GAME",
+        "Node": "SystemBackgroundCpuSet",
+        "Duration": 0,
+        "Value": "0"
+    },
+    {
+        "PowerHint": "GAME",
+        "Node": "TopAppCpuSet",
+        "Duration": 0,
+        "Value": "1-7"
+    },
+    {
+        "PowerHint": "GAME",
+        "Node": "ForegroundCpuSet",
+        "Duration": 0,
+        "Value": "1-7"
+    },
+    {
+        "PowerHint": "GAME",
+        "Node": "WorkqueueCpumask",
+        "Duration": 0,
+        "Value": "fe"
     },
     {
       "PowerHint": "FIXED_PERFORMANCE",
