@@ -139,3 +139,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.sys.display.enable_on_connect.external=true
 endif
+
+#vrr config
+PRODUCT_PROPERTY_OVERRIDES += \
+     ro.vendor.platform.support.vrr=true
