@@ -81,8 +81,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.camera.pipeline.enable=true \
     vendor.camera.mipi.iobuffer=3 \
-    ro.vendor.camera_mipi.device0.faceback=true \
-    ro.vendor.camera_mipi.device1.faceback=false
+    vendor.camera.mipi.faceback=0
 
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.media.hdmi.vdin.enable=false \
