@@ -127,6 +127,7 @@ $(warning HWC display topology: panel_only)
 # HDMI is external display.
 # ============================================================
 else ifeq ($(BOARD_HWC_DISPLAY_TOPOLOGY), panel_primary_hdmi_extend)
+HWC_ENABLE_DISPLAY_BRIGHTNESS := true
 
 HWC_DISPLAY_NUM := 2
 HWC_PIPELINE := dual
