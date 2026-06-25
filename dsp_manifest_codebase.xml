@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote fetch="ssh://scgit.amlogic.com:29418/" name="origin" review="https://scgit.amlogic.com/"/>
+  
+  <default remote="origin" revision="projects/amlogic-dev"/>
+  
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/arch/xtensa" path="arch/xtensa" revision="29eaa1fbe24bf2d66b383b90930c51c7afe55989" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/audio" path="audio/lib" revision="1d4ad8c6280b8c2661234ef742bd03a8f28b7307" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/audio_drv" path="audio/drv" revision="f3d9a6ad0c69c48d1ab5a005db7346a808a23795" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/boards/xtensa" path="boards/xtensa" revision="53c479c84f1326064f306e97d9ccfb93c79d5bba" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/broadcom" path="third_party/broadcom" revision="d6df5ed39d9479c9a5cdc4e6f0b6bd9f47d75593" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/build" path="build_system" revision="08ed39befb9be337f38a8c4aead534fde535ef23" upstream="projects/amlogic-dev">
+    <copyfile dest="Makefile" src="Makefile"/>
+  </project>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/common_io" path="lib/common_io" revision="5cbcd540c4e6dc7fc95b8546ca09575ad8a797b1" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/drivers" path="drivers" revision="24c242c9d3d7a930ea7de554d70171dc07d23982" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/freertos" path="kernel/freertos" revision="7d81caee462e9754dbce2e68391a784f8ad8194f" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/freertos_plus_posix" path="lib/posix" revision="9a1eefeee34dc7160f33f59a21293ad9ff712abc" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/mbedtls" path="lib/mbedtls" revision="49bf07d5bb4566f654c2d78f9e6f640db7af575f" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/osal" path="lib/osal" revision="705a1e57945075b19e9c119a0c25afe271429522" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/product/hifi_dsp" path="products/hifi_dsp" revision="81f734157cb328c0d727114c58256e1e0022f9c2" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/scripts" path="scripts" revision="5a255d040d6f55c86cf364ada3afb0327f74939b" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/soc/xtensa" path="soc/xtensa" revision="ab453f0414a1e47e94c67460a71dfb20bec237f6" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/stack_trace" path="lib/backtrace" revision="75d986eb673ed819a689ef44efd48057ac378bef" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/ulog" path="lib/ulog" revision="384136223684f7295fcc264308c3dba7ab9f45c6" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/wake_engine" path="third_party/wake_engine" revision="b7104059da31621fd2a494b7398a73b667176277" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/wake_engine/alexa" path="third_party/wake_engine/alexa" revision="acaa2f791df4dcacf6b49449e297b987cd1503d7" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/wake_engine/horizon" path="third_party/wake_engine/horizon" revision="c6f8aba27e825c1e5948898e189f888c9c6fb437" upstream="projects/amlogic-dev"/>
+  <project dest-branch="projects/amlogic-dev" name="rtos_sdk/wake_engine/sai" path="third_party/wake_engine/sai" revision="88ff768234e8be1378cec0b84ca4aabb5666ee4c" upstream="projects/amlogic-dev"/>
+</manifest>
