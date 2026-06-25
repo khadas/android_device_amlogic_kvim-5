@@ -56,3 +56,10 @@ genfscon sysfs /devices/platform/fe350000.hifidsp0/wakeup                       
 # Note: 'genfscon' does not support regex pattern matching, so we must specify the
 # exact prefix path below instead of using a generic rule.
 genfscon sysfs /devices/platform/soc/fe498000.ethernet/net                              u:object_r:sysfs_net:s0
+
+# VTS required wakeup labeled to sysfs_wakeup (USB and TCPM/Power Supply)
+genfscon sysfs /devices/platform/soc/f3b00000.dwc3a/wakeup                              u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/f3b00000.dwc3a/gadget.0/wakeup                     u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ffa00000.bus/ffa0e000.i2c/i2c-0/0-0051/wakeup      u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ffa00000.bus/ffa0e300.i2c/i2c-3/3-004e/power_supply/tcpm-source-psy-3-004e/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ffa00000.bus/ffa0e300.i2c/i2c-3/3-004e/wakeup      u:object_r:sysfs_wakeup:s0
