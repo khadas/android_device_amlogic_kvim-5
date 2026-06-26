@@ -841,6 +841,8 @@ PRODUCT_PACKAGES += \
     MatchContentOverlay
 endif
 
+PRODUCT_PACKAGES += wl
+
 PRODUCT_PACKAGES += \
 	FactoryTest \
 	SchPwrOnOff \
