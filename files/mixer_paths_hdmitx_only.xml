@@ -30,13 +30,11 @@
   </path>
 
   <path name="headphone">
-   <ctl name="DACL Playback Volume" value="191" />
-   <ctl name="DACR Playback Volume" value="191" />
+   <ctl name="Headphone mute" value="0" />
   </path>
 
   <path name="headphone_off">
-   <ctl name="DACL Playback Volume" value="0" />
-   <ctl name="DACR Playback Volume" value="0" />
+   <ctl name="Headphone mute" value="1" />
   </path>
 
   <path name="main_mic">
@@ -55,8 +53,8 @@
   </path>
 
   <path name="headphone_fadein">
-   <ctl name="DACL Playback Volume" value="191" />
-   <ctl name="DACR Playback Volume" value="191" />
+   <ctl name="DACL Playback Volume" value="179" />
+   <ctl name="DACR Playback Volume" value="179" />
   </path>
 
   <path name="headphone_fadeout">
