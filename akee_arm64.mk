@@ -840,3 +840,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PACKAGES += \
     MatchContentOverlay
 endif
+
+PRODUCT_PACKAGES += \
+	FactoryTest \
+	SchPwrOnOff \
+	KSettings \
+	SoundRecorder
