@@ -41,6 +41,18 @@
     "Usb_Karaoke_Enable": 1,
 
     "?_Global_Mic_Device_Type_Config": "Sound UI decides whether and how to display global mic UI",
-    "Global_Mic_Device_Type_Config": 1
+    "Global_Mic_Device_Type_Config": 1,
+
+    "?_ALSA_Speaker_Channels": "alsa speaker channel count, 2:stereo(default) 8:multi-channel",
+    "ALSA_Speaker_Channels": 8,
+
+    "?_ALSA_Speaker_Layout": "alsa speaker channel layout, definition from cta_speaker_placement",
+    "ALSA_Speaker_layout": "spk_ch_0=CTA_FL;spk_ch_1=CTA_FR",
+
+    "?_Real_Speaker_Layout": "platform real speaker layout, range: 200,210...412,510,512 etc",
+    "Real_Speaker_Layout": "200",
+
+    "?_Proxy_Use_Case": "multi-channel none-speaker proxy use case, 0:none 1:headphone 2:spdif 3:headphone+spdif",
+    "Proxy_Use_Case": 3
 }
 

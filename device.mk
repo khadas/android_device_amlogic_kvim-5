@@ -303,10 +303,15 @@ endif
 # add ms12 v2 dap tuning file(dat/xml)
 PRODUCT_COPY_FILES += \
      device/amlogic/$(PRODUCT_DIR)/files/speaker_2.0.0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ms12_tuning.xml \
-     device/amlogic/$(PRODUCT_DIR)/files/speaker_v28_2.0.0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ms12_tuning_v28.xml
+     device/amlogic/$(PRODUCT_DIR)/files/speaker_v28_2.0.0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ms12_tuning_v28.xml \
+     device/amlogic/$(PRODUCT_DIR)/files/speaker_v28_4.0.0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ms12_tuning_v28_4.0.0.xml \
+     device/amlogic/$(PRODUCT_DIR)/files/speaker_v28_2.1.0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ms12_tuning_v28_2.1.0.xml
+
 PRODUCT_COPY_FILES += \
      device/amlogic/$(PRODUCT_DIR)/files/speaker_2.0.0_0_internal_speaker_48000_6.dat:$(TARGET_COPY_OUT_VENDOR)/etc/ms12_tuning.dat \
-     device/amlogic/$(PRODUCT_DIR)/files/speaker_v28_2.0.0_internal_speaker_48000_12.dat:$(TARGET_COPY_OUT_VENDOR)/etc/ms12_tuning_v28.dat
+     device/amlogic/$(PRODUCT_DIR)/files/speaker_v28_2.0.0_internal_speaker_48000_12.dat:$(TARGET_COPY_OUT_VENDOR)/etc/ms12_tuning_v28.dat \
+     device/amlogic/$(PRODUCT_DIR)/files/speaker_v28_4.0.0_0_internal_speaker_48000_12.dat:$(TARGET_COPY_OUT_VENDOR)/etc/ms12_tuning_v28_4.0.0.dat \
+     device/amlogic/$(PRODUCT_DIR)/files/speaker_v28_2.1.0_0_internal_speaker_48000_12.dat:$(TARGET_COPY_OUT_VENDOR)/etc/ms12_tuning_v28_2.1.0.dat
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.picture_in_picture.xml:vendor/etc/permissions/android.software.picture_in_picture.xml
