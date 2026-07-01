@@ -21,7 +21,7 @@
             <Limit name="measured-frame-rate-640x360" range="221-223" />
             <Limit name="measured-frame-rate-720x480" range="221-222" />
             <Limit name="measured-frame-rate-1280x720" range="220-221" />
-            <Limit name="measured-frame-rate-1920x1080" range="186-187" />
+            <Limit name="measured-frame-rate-1920x1080" range="412-416" />
             <Limit name="performance-point-3840x2160" range="120-120" />
         </MediaCodec>
         <MediaCodec name="c2.amlogic.av1.decoder.secure" type="video/av01" update="true">

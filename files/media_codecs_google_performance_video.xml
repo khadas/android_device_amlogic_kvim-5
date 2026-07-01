@@ -17,7 +17,7 @@
     <Decoders>
         <MediaCodec name="c2.android.h263.decoder" type="video/3gpp" update="true">
             <Limit name="measured-frame-rate-176x144" range="995-1035" />
-            <Limit name="measured-frame-rate-352x288" range="329-330" />
+            <Limit name="measured-frame-rate-352x288" range="945-1022" />
         </MediaCodec>
         <MediaCodec name="c2.android.av1.decoder" type="video/av01" update="true">
             <Limit name="measured-frame-rate-352x288" range="160-163" />
@@ -25,14 +25,14 @@
             <Limit name="measured-frame-rate-720x480" range="64-65" />
             <Limit name="measured-frame-rate-1280x720" range="30-31" />
         </MediaCodec>
-		<MediaCodec name="c2.android.av1-dav1d.decoder" type="video/av01" update="true">
+        <MediaCodec name="c2.android.av1-dav1d.decoder" type="video/av01" update="true">
             <Limit name="measured-frame-rate-352x288" range="659-679" />
             <Limit name="measured-frame-rate-640x360" range="442-443" />
             <Limit name="measured-frame-rate-720x480" range="337-339" />
             <Limit name="measured-frame-rate-1280x720" range="141-141" />
         </MediaCodec>
         <MediaCodec name="c2.android.avc.decoder" type="video/avc" update="true">
-            <Limit name="measured-frame-rate-320x240" range="223-224" />
+            <Limit name="measured-frame-rate-320x240" range="645-673" />
             <Limit name="measured-frame-rate-720x480" range="223-224" />
             <Limit name="measured-frame-rate-1280x720" range="114-115" />
             <Limit name="measured-frame-rate-1920x1080" range="49-49" />
