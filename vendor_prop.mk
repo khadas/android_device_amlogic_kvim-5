@@ -128,8 +128,7 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
 #droidtvsettings modelist
 ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
 PRODUCT_PROPERTY_OVERRIDES += \
-    vendor.extended.mode.enable=1 \
-    vendor.extended.mode.display_ids=0
+    vendor.extended.mode.enable=0
 else
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.extended.mode.enable=1 \
