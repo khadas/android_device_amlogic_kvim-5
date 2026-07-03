@@ -339,7 +339,7 @@ PRODUCT_MANUFACTURER := Amlogic
 
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.soc.manufacturer=Amlogic \
-    ro.soc.model=AMLA311Y3
+    ro.soc.model=A311Y3
 
 ifeq ($(TARGET_BUILD_TABLET),true)
 PRODUCT_TYPE := tablet
