@@ -161,15 +161,15 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=480 \
     ro.surface_flinger.max_external_display_graphics_width=1920 \
     ro.surface_flinger.max_external_display_graphics_height=1080
-PRODUCT_COPY_FILES += \
-      device/amlogic/$(PRODUCT_DIR)/files/default_display_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/default.xml
 PRODUCT_PACKAGES += 4KUIOverlay
 else
 #config of 1080UI surfaceflinger
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.sf.lcd_density=320
+    ro.sf.lcd_density=240
 endif
 
+PRODUCT_COPY_FILES += \
+      device/amlogic/$(PRODUCT_DIR)/files/default_display_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/default.xml
 # config of surfaceflinger
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.surface_flinger.max_frame_buffer_acquired_buffers=3
