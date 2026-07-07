@@ -3,6 +3,7 @@
   <ctl name="HDMIIN Audio output mode" value="I2S" />
   <ctl name="HDMI ARC Switch" value="0" />
   <ctl name="HDMITX Audio Source Select" value="Spdif" />
+  <ctl name="ADCL CF TO ADCR" value="1" />
 
   <path name="speaker">
    <ctl name="AMP Master Mute" value="0" />
@@ -38,18 +39,19 @@
   </path>
 
   <path name="main_mic">
-    <ctl name="TDMIN_B source select" value="tdmin_b" />
+   <ctl name="TDMIN_B source select" value="tdmin_b" />
   </path>
 
   <path name="headset-mic">
+   <ctl name="TDMIN_B source select" value="tdmin_b" />
   </path>
 
   <path name="line_in">
-    <ctl name="TDMIN_B source select" value="tdmin_b" />
+   <ctl name="TDMIN_B source select" value="tdmin_b" />
   </path>
 
   <path name="hdmirx_in">
-    <ctl name="TDMIN_B source select" value="hdmirx" />
+   <ctl name="TDMIN_B source select" value="hdmirx" />
   </path>
 
   <path name="headphone_fadein">
