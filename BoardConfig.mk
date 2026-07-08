@@ -71,6 +71,10 @@ else
 SYSTEMCONTROL_DISPLAY_TYPE := MID
 endif
 
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+GPU_USE_OPENCL := -opencl
+endif
+
 # ============================================================
 # HDMI TX only
 #
