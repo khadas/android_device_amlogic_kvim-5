@@ -141,3 +141,7 @@ endif
 #vrr config
 PRODUCT_PROPERTY_OVERRIDES += \
      ro.vendor.platform.support.vrr=true
+
+#vdec jpeg
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.media.c2.vdec.jpeg.support=true
