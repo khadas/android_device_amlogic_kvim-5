@@ -269,6 +269,9 @@ PRODUCT_COPY_FILES += \
     device/amlogic/$(PRODUCT_DIR)/files/audio_effects.conf:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.conf
 
 ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+# for 120zh display mode support
+PRODUCT_PACKAGES += DLGOverlay
+
 PRODUCT_COPY_FILES += \
     device/amlogic/$(PRODUCT_DIR)/files/mixer_paths_hdmitx_only.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml
 else
