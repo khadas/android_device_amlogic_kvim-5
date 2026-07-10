@@ -118,12 +118,6 @@
         <MediaCodec name="c2.amlogic.rm40.decoder.sw" type="video/rm40" update="true">
             <Limit name="performance-point-1920x1080" range="120-120" />
         </MediaCodec>
-        <MediaCodec name="c2.amlogic.wmv1.decoder.sw" type="video/wmv1" update="true">
-            <Limit name="performance-point-1920x1080" range="120-120" />
-        </MediaCodec>
-        <MediaCodec name="c2.amlogic.wmv2.decoder.sw" type="video/wmv2" update="true">
-            <Limit name="performance-point-1920x1080" range="120-120" />
-        </MediaCodec>
         <MediaCodec name="c2.amlogic.wmv3.decoder.sw" type="video/wmv3" update="true">
             <Limit name="performance-point-1920x1080" range="120-120" />
         </MediaCodec>
