@@ -63,16 +63,6 @@
       ],
       "DefaultIndex": 0,
       "ResetOnInit": false
-    },
-    {
-      "Name": "WorkqueueCpumask",
-      "Path": "/sys/devices/virtual/workqueue/cpumask",
-      "Values": [
-        "ff",
-        "fe"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": false
     }
   ],
   "Actions": [
@@ -117,12 +107,6 @@
         "Node": "ForegroundCpuSet",
         "Duration": 0,
         "Value": "1-7"
-    },
-    {
-        "PowerHint": "GAME",
-        "Node": "WorkqueueCpumask",
-        "Duration": 0,
-        "Value": "fe"
     },
     {
       "PowerHint": "FIXED_PERFORMANCE",
