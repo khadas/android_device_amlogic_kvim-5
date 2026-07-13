@@ -121,6 +121,9 @@ endif
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.media.c2.vdec.enable_avbcd=true
 
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.media.c2.vdec.mffc.disable_for_8bit_out=true
+
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     bionic.linker.16kb.app_compat.enabled=true \
     pm.16kb.app_compat.disabled=false
