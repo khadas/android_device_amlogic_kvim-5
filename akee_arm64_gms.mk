@@ -160,6 +160,10 @@ $(shell cp -f vendor/amlogic/common/libencoder/a9/lib/lib_amvenc.so \
 	      vendor/amlogic/common/libencoder/lib/ 2>/dev/null || true)
 $(shell cp -f vendor/amlogic/common/libencoder/a9/lib64/lib_amvenc.so \
 	      vendor/amlogic/common/libencoder/lib64/ 2>/dev/null || true)
+$(shell cp -f vendor/amlogic/common/libencoder/a9/lib/libmediaprocess_sw_hevc.so \
+	      vendor/amlogic/common/libencoder/lib/ 2>/dev/null || true)
+$(shell cp -f vendor/amlogic/common/libencoder/a9/lib64/libmediaprocess_sw_hevc.so \
+	      vendor/amlogic/common/libencoder/lib64/ 2>/dev/null || true)
 endif
 
 
