@@ -818,6 +818,8 @@ PRODUCT_SUPPORT_HDMI_INPUT_SWITCH?=true
 ifeq ($(PRODUCT_SUPPORT_HDMI_INPUT_SWITCH), true)
 PRODUCT_PACKAGES += \
     vendor.amlogic.hardware.hdmi.inputswitch-service.droidlogic
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.tv.hdmi.port.extension.en=1
 endif
 
 # Disable Scudo outside of eng builds to save RAM.
