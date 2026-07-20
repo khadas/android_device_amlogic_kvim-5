@@ -129,10 +129,11 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
     pm.16kb.app_compat.disabled=false
 
 #droidtvsettings modelist
-ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
-PRODUCT_PROPERTY_OVERRIDES += \
-    vendor.extended.mode.enable=0
-else
+
+ifneq ($(filter \
+    panel_primary_hdmi_extend \
+    hdmi_primary_panel_extend, \
+    $(BOARD_HWC_DISPLAY_TOPOLOGY)),)
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.extended.mode.enable=1 \
     vendor.extended.mode.display_ids=1
