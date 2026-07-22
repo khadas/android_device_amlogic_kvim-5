@@ -271,7 +271,9 @@ PRODUCT_PACKAGES += \
     droidlogic.tv.software.core.xml
 
 #dvbstack
-BOARD_HAS_ADTV := true
+PRODUCT_ADTV_CONFIG := disable_adtv
+BOARD_HAS_ADTV := false
+BOARD_DISABLE_DVB_AUDIO := true
 
 #dtvkit
 ifneq ($(TARGET_BUILD_IRDETO),true)
