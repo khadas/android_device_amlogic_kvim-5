@@ -848,3 +848,6 @@ PRODUCT_PACKAGES += \
 	SchPwrOnOff \
 	KSettings \
 	SoundRecorder
+
+PRODUCT_PROPERTY_OVERRIDES += \
+        ro.build.display.id=VIM5-Android-16-V$(shell date +%y%m%d)
