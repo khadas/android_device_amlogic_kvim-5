@@ -291,7 +291,7 @@ else
 BOARD_SUPER_PARTITION_SIZE := 4194304000
 endif # endif for gms
 endif # endif for LAUNCH_VERSION T
-BOARD_BUILD_SUPER_IMAGE_BY_DEFAULT := true
+BOARD_BUILD_SUPER_IMAGE_BY_DEFAULT := false
 
 BOARD_SUPER_PARTITION_GROUPS := amlogic_dynamic_partitions
 
