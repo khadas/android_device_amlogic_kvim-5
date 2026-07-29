@@ -5,6 +5,7 @@
   <ctl name="HDMITX Audio Source Select" value="Spdif" />
   <ctl name="ADCL PGA Volume" value="10" />
   <ctl name="ADCR PGA Volume" value="10" />
+  <ctl name="DPTX Audio Source Select" value="Spdif" />
 
   <path name="speaker">
    <ctl name="AMP Master Mute" value="0" />
