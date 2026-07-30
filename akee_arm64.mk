@@ -884,17 +884,17 @@ PRODUCT_PACKAGES += \
     librilutils \
     libquectel-ril
 
-# GPS HAL
-PRODUCT_COPY_FILES += \
-	device/amlogic/akee/ril/gps_cfg.inf:vendor/etc/gps_cfg.inf
-
-PRODUCT_PACKAGES += \
-    gps.default
-
-#gnss hal
-PRODUCT_PACKAGES += \
-    android.hardware.gnss@1.0 \
-    android.hardware.gnss@1.0-impl \
-    android.hardware.gnss@1.0-service
+## GPS HAL
+#PRODUCT_COPY_FILES += \
+#	device/amlogic/akee/ril/gps_cfg.inf:vendor/etc/gps_cfg.inf
+#
+#PRODUCT_PACKAGES += \
+#    gps.default
+#
+##gnss hal
+#PRODUCT_PACKAGES += \
+#    android.hardware.gnss@1.0 \
+#    android.hardware.gnss@1.0-impl \
+#    android.hardware.gnss@1.0-service
 
 #add end
