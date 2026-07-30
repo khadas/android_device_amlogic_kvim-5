@@ -53,6 +53,9 @@
     "Real_Speaker_Layout": "200",
 
     "?_Proxy_Use_Case": "multi-channel none-speaker proxy use case, 0:none 1:headphone 2:spdif 3:headphone+spdif",
-    "Proxy_Use_Case": 3
+    "Proxy_Use_Case": 3,
+
+    "?_Mpegh_System_Setting_Audio_Config": "Decides whether to display MPEG-H System Setting UI",
+    "Mpegh_System_Setting_Audio_Config": 1
 }
 
