@@ -851,3 +851,50 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PROPERTY_OVERRIDES += \
         ro.build.display.id=VIM5-Android-16-V$(shell date +%y%m%d)
+
+# add EM06 4G
+PRODUCT_PROPERTY_OVERRIDES += ro.telephony.default_network=9
+PRODUCT_PACKAGES += \
+    dhcptool \
+    TeleService \
+    TelephonyProvider \
+	libhwbinder.vendor \
+	android.hardware.radio@1.2.vendor \
+	android.hardware.radio@1.3.vendor \
+	android.hardware.radioG1.4.vendor \
+	android.hardware.radio@1.5.vendor \
+	android.hardware.radio.config@1.1.vendor \
+	android.hardware.radio.config@1.2.vendor \
+	android.hardware.secure element@1.0.vendor \
+	android.hardware.secure element@1.1.vendor \
+	android.hardware.secure element@1.2.vendor \
+	android.hardware.radio.deprecated@1.0.vendor \
+	libhidltransport.vendor
+
+PRODUCT_COPY_FILES += \
+    device/amlogic/akee/ril/libquectel-ril/ip-up:system/etc/ppp/ip-up \
+    device/amlogic/akee/ril/libquectel-ril/ip-down:system/etc/ppp/ip-down \
+    device/amlogic/akee/ril/apns-conf.xml:system/etc/apns-conf.xml \
+    frameworks/native/data/etc/android.hardware.telephony.gsm.xml:vendor/etc/permissions/android.hardware.telephony.gsm.xml
+
+PRODUCT_PACKAGES += \
+    chat \
+    rild \
+    libril \
+    librilutils \
+    libquectel-ril
+
+# GPS HAL
+PRODUCT_COPY_FILES += \
+	device/amlogic/akee/ril/gps_cfg.inf:vendor/etc/gps_cfg.inf
+
+PRODUCT_PACKAGES += \
+    gps.default
+
+#gnss hal
+PRODUCT_PACKAGES += \
+    android.hardware.gnss@1.0 \
+    android.hardware.gnss@1.0-impl \
+    android.hardware.gnss@1.0-service
+
+#add end

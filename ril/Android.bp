@@ -1,0 +1,57 @@
+// RIL prebuilt libraries and binaries for akee
+// Converted from PRODUCT_COPY_FILES to comply with Android 16 check-non-ELF policy
+
+// chat binary (ppp dialer)
+cc_prebuilt_binary {
+    name: "chat",
+    srcs: ["libquectel-ril/chat"],
+    // DT_NEEDED 必须与 shared_libs 一致，否则 check_elf_file 会报
+    // "DT_NEEDED xxx is not specified in shared_libs"
+    shared_libs: [
+        "libcutils",
+        "liblog",
+        "libutils",
+    ],
+    strip: {
+        none: true,
+    },
+}
+
+// libquectel-ril.so
+cc_prebuilt_library_shared {
+    name: "libquectel-ril",
+    srcs: ["libquectel-ril/libquectel-ril.so"],
+    compile_multilib: "64",
+    vendor: true,
+    shared_libs: [
+        "libcutils",
+        "liblog",
+        "libnetutils",
+        "libril",
+        "librilutils",
+        "libutils",
+    ],
+    // Quectel 提供的 so 由厂商工具链产出，DT_SONAME 固定为 libreference-ril.so，
+    // 与安装文件名 libquectel-ril.so 不一致（rild 通过 -l 绝对路径 dlopen，
+    // 运行期不受影响），无法在不重新链接 / 修改 ELF 的前提下满足 SONAME 校验。
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+// GPS HAL
+cc_prebuilt_library_shared {
+    name: "gps.default",
+    srcs: ["gps.default.so"],
+    compile_multilib: "64",
+    vendor: true,
+    relative_install_path: "hw",
+    shared_libs: [
+        "libcutils",
+        "liblog",
+    ],
+    strip: {
+        none: true,
+    },
+}
