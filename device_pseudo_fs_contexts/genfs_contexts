@@ -46,7 +46,7 @@ genfscon sysfs /devices/platform/ffa08000.rtc/wakeup                            
 genfscon sysfs /devices/platform/ffa08000.rtc/rtc/rtc0/alarmtimer.4.auto/wakeup         u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/ffa00000.bus/ffa0e300.i2c/i2c-3/3-0022/wakeup      u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/ffa14080.ir/wakeup                                     u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/ffa16000.aocec/wakeup4                                 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/ffa16000.aocec/wakeup                                  u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/ffa00000.bus/ffac0000.sed/wakeup                   u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/fe350000.hifidsp0/wakeup                               u:object_r:sysfs_wakeup:s0
 
