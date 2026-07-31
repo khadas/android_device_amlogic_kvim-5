@@ -55,12 +55,12 @@
         <MediaCodec name="c2.android.vp8.encoder" type="video/x-vnd.on2.vp8" update="true">
             <Limit name="measured-frame-rate-320x180" range="150-180" />
             <Limit name="measured-frame-rate-640x360" range="80-90" />
-            <Limit name="measured-frame-rate-1280x720" range="17-18" />
+            <Limit name="measured-frame-rate-1280x720" range="20-50" />
             <Limit name="measured-frame-rate-1920x1080" range="6-6" />
         </MediaCodec>
 		<MediaCodec name="c2.android.av1.encoder" type="video/av01" update="true">
             <Limit name="measured-frame-rate-320x240" range="120-150" />
-            <Limit name="measured-frame-rate-720x480" range="38-38" />
+            <Limit name="measured-frame-rate-720x480" range="90-120" />
             <Limit name="measured-frame-rate-1280x720" range="17-18" />
             <Limit name="measured-frame-rate-1920x1080" range="6-6" />
         </MediaCodec>

@@ -84,6 +84,9 @@ Only the three quirks included above are recognized at this point:
             <Limit name="bitrate" range="1-10000000" />
             <Limit name="concurrent-instances" max="3" />
             <Tuning name="vq-target-bpp-1080p" value="0.2" />
+			<Tuning name="vq-target-bpp-720p" value="0.54" />
+			<Tuning name="vq-target-bpp-540p" value="0.96" />
+			<Tuning name="vq-target-bpp-480p" value="1.4" />
             <Tuning name="vq-target-qpmax-1080p" value="51" />
             <Tuning name="vq-target-qpmax-720p" value="51" />
             <Tuning name="vq-target-qpmax-540p" value="51" />
@@ -99,6 +102,9 @@ Only the three quirks included above are recognized at this point:
             <Limit name="bitrate" range="1-20000000" />
             <Limit name="concurrent-instances" max="3" />
             <Tuning name="vq-target-bpp-1080p" value="0.2" />
+			<Tuning name="vq-target-bpp-720p" value="0.54" />
+			<Tuning name="vq-target-bpp-540p" value="0.96" />
+			<Tuning name="vq-target-bpp-480p" value="1.4" />
             <Tuning name="vq-target-qpmax-1080p" value="51" />
             <Tuning name="vq-target-qpmax-720p" value="51" />
             <Tuning name="vq-target-qpmax-540p" value="51" />
