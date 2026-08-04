@@ -176,3 +176,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # multiple secure playback
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.media.c2.vdec.inst.max_num_secure=9
+
+#enable OTP
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.camhal.otp.conv=true \
+    vendor.camhal.otp.disable=false
+
