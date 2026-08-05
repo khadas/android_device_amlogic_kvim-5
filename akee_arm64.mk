@@ -898,3 +898,6 @@ PRODUCT_PACKAGES += \
 #    android.hardware.gnss@1.0-service
 
 #add end
+
+DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
+PRODUCT_PROPERTY_OVERRIDES += ro.lockscreen.disable.default=true
