@@ -365,3 +365,10 @@ endif
 
 PRODUCT_COPY_FILES += \
     device/amlogic/$(PRODUCT_DIR)/files/public.libraries-amlogic.txt:$(TARGET_COPY_OUT_SYSTEM)/etc/public.libraries-amlogic.txt
+
+#########################################################################
+#
+#  Bluetooth
+#
+#########################################################################
+BOARD_ENABLE_LE_AUDIO:=true
