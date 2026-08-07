@@ -371,4 +371,4 @@ PRODUCT_COPY_FILES += \
 #  Bluetooth
 #
 #########################################################################
-BOARD_ENABLE_LE_AUDIO:=true
+BOARD_ENABLE_LE_AUDIO:=false
