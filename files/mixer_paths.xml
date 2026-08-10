@@ -6,7 +6,8 @@
   <ctl name="Audio I2S to HDMITX Mask" value="8" />
   <ctl name="AMP Master Volume" value="238" />
   <ctl name="AMP1 Master Volume" value="238" />
-  <ctl name="ADCL CF TO ADCR" value="1" />
+  <ctl name="ADCL PGA Volume" value="10" />
+  <ctl name="ADCR PGA Volume" value="10" />
 
   <path name="speaker">
    <ctl name="AMP Master Mute" value="0" />
@@ -49,7 +50,7 @@
   </path>
 
   <path name="headset-mic">
-   <ctl name="TDMIN_B source select" value="tdmin_b" />
+   <ctl name="ADCL CF TO ADCR" value="1" />
   </path>
 
   <path name="line_in">

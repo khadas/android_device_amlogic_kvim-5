@@ -3,7 +3,8 @@
   <ctl name="HDMIIN Audio output mode" value="I2S" />
   <ctl name="HDMI ARC Switch" value="0" />
   <ctl name="HDMITX Audio Source Select" value="Spdif" />
-  <ctl name="ADCL CF TO ADCR" value="1" />
+  <ctl name="ADCL PGA Volume" value="10" />
+  <ctl name="ADCR PGA Volume" value="10" />
 
   <path name="speaker">
    <ctl name="AMP Master Mute" value="0" />
@@ -43,7 +44,7 @@
   </path>
 
   <path name="headset-mic">
-   <ctl name="TDMIN_B source select" value="tdmin_b" />
+   <ctl name="ADCL CF TO ADCR" value="1" />
   </path>
 
   <path name="line_in">
