@@ -23,6 +23,13 @@ PRODUCT_PROPERTY_OVERRIDES += \
     vendor.tv.soc.as.mbox=true
 endif
 
+#if SOC as mbox, gaming box need enable dptz
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.camera.dptz.enable=true \
+    vendor.camhal.dewarp.type=1 \
+    vendor.camhal.use.dewarp.linear=false
+endif
 ###############################################################################
 # !!! This line of code needs to be on the last line.
 # vendor_prop.mk defines the default prop values.
