@@ -113,7 +113,7 @@ endif
 
 #for bt privacy
 PRODUCT_PROPERTY_OVERRIDES += \
-    bluetooth.core.gap.le.privacy.enabled=false
+    bluetooth.core.gap.le.privacy.enabled=true
 
 # bench
 PRODUCT_PROPERTY_OVERRIDES += \
