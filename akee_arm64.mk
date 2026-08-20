@@ -850,7 +850,8 @@ PRODUCT_PACKAGES += \
 	SoundRecorder
 
 PRODUCT_PROPERTY_OVERRIDES += \
-        ro.build.display.id=VIM5-Android-16-V$(shell date +%y%m%d)
+        ro.build.display.id=vim-5-android-16-v$(shell date +%y%m%d) \
+        ro.build.fingerprint=OnePlus/OnePlus6/OnePlus6:8.1.0/OPM1.171019.011/06140300:user/release-keys
 
 # add EM06 4G
 PRODUCT_PROPERTY_OVERRIDES += ro.telephony.default_network=9
