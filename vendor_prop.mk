@@ -142,8 +142,16 @@ ifneq ($(filter \
     hdmi_primary_panel_extend, \
     $(BOARD_HWC_DISPLAY_TOPOLOGY)),)
 PRODUCT_PROPERTY_OVERRIDES += \
-    vendor.extended.mode.enable=1 \
+    vendor.extended.mode.enable=1
+
+ifeq ($(BOARD_HWC_DISPLAY_TOPOLOGY),panel_primary_hdmi_extend)
+PRODUCT_PROPERTY_OVERRIDES += \
     vendor.extended.mode.display_ids=1
+else
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.extended.mode.display_ids=0
+endif
+
 # Default enable external display
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.sys.display.enable_on_connect.external=true
