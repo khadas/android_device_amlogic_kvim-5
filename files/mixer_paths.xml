@@ -6,9 +6,8 @@
   <ctl name="Audio I2S to HDMITX Mask" value="8" />
   <ctl name="DPTX Audio Source Select" value="Tdm_B" />
   <ctl name="Audio I2S to DPTX Mask" value="8" />
-
-  <ctl name="AMP Master Volume" value="238" />
-  <ctl name="AMP1 Master Volume" value="238" />
+  <ctl name="AMP Master Volume" value="190" />
+  <ctl name="AMP1 Master Volume" value="190" />
   <ctl name="ADCL PGA Volume" value="10" />
   <ctl name="ADCR PGA Volume" value="10" />
 
