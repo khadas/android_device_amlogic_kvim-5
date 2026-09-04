@@ -838,4 +838,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.hdmi.device_type=4 \
     ro.vendor.hdmi.auto_otp=true \
     ro.config.media_vol_steps=25
+#overlay for seamless switch
+PRODUCT_PACKAGES += \
+    MatchContentOverlay
 endif
