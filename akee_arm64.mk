@@ -81,6 +81,8 @@ PRODUCT_COPY_FILES += \
     device/amlogic/common/products/tablet/permissions/tablet_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_core_hardware.xml \
     device/amlogic/common/products/tablet/permissions/tablet_sdk_excluded_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_sdk_excluded_core_hardware.xml
 
+$(call inherit-product-if-exists, vendor/google/google.mk)
+
 PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
     system/app/GoogleExtShared/GoogleExtShared.apk \
     system/app/GoogleExtShared/oat/% \
