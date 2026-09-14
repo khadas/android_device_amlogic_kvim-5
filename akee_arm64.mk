@@ -849,7 +849,8 @@ PRODUCT_PACKAGES += \
 	FactoryTest \
 	SchPwrOnOff \
 	KSettings \
-	SoundRecorder
+	SoundRecorder \
+	Chrome
 
 PRODUCT_PROPERTY_OVERRIDES += \
         ro.build.display.id=vim-5-android-16-v$(shell date +%y%m%d) \
