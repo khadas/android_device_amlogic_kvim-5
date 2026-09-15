@@ -6,6 +6,8 @@
   <ctl name="ADCL PGA Volume" value="10" />
   <ctl name="ADCR PGA Volume" value="10" />
   <ctl name="DPTX Audio Source Select" value="Spdif" />
+  <ctl name="AMP Master Volume" value="190" />
+  <ctl name="AMP1 Master Volume" value="190" />
 
   <path name="speaker">
    <ctl name="AMP Master Mute" value="0" />
