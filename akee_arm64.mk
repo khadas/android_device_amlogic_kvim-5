@@ -820,6 +820,8 @@ PRODUCT_PACKAGES += \
     vendor.amlogic.hardware.hdmi.inputswitch-service.droidlogic
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.tv.hdmi.port.extension.en=1
+PRODUCT_PACKAGES +=  \
+    libhdmi_input_switch_bridge
 endif
 
 # Disable Scudo outside of eng builds to save RAM.
