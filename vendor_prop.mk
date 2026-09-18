@@ -91,9 +91,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
     vendor.camera.mipi.faceback=0
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    vendor.media.hdmi.vdin.enable=false \
-    vendor.media.hdmi.vdin.port=1 \
-    vendor.media.hdmi.camera.faceback=false
+    vendor.media.hdmi.vdin.enable=true \
+    vendor.media.hdmi.vdin.port=2 \
+    vendor.media.hdmi.camera.faceback=true
 
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.tv.need.preview_window=false
