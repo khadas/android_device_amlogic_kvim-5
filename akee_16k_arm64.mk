@@ -722,7 +722,11 @@ ifneq ($(KERNEL_A32_SUPPORT),true)
 ifeq ($(KERNEL_IMAGE_TYPE),kernel_aarch64_tv)
 CLOSE_KO_DIR := $(CLOSE_KO_DIR)/A64_tv
 else
+ifeq ($(KERNEL_IMAGE_TYPE),kernel_aarch64_16k)
+CLOSE_KO_DIR := $(CLOSE_KO_DIR)/A64_16k
+else
 CLOSE_KO_DIR := $(CLOSE_KO_DIR)/A64
+endif
 endif
 else
 CLOSE_KO_DIR := $(CLOSE_KO_DIR)/A32
