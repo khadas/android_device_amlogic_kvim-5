@@ -156,6 +156,9 @@ HWC_ENABLE_DRM_HOTPLUG_UEVENT := true
 
 BOARD_RESOLUTION_RATIO := 2160
 
+#sta ap
+WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
+
 $(warning HWC display topology: panel_primary_hdmi_extend)
 
 
