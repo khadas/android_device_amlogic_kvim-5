@@ -57,7 +57,7 @@
         <MediaCodec name="c2.android.vp9.decoder" type="video/x-vnd.on2.vp9" update="true">
             <Limit name="measured-frame-rate-320x180" range="558-567" />
             <Limit name="measured-frame-rate-640x360" range="293-296" />
-            <Limit name="measured-frame-rate-1280x720" range="63-63" />
+            <Limit name="measured-frame-rate-1280x720" range="149-154" />
         </MediaCodec>
 
     </Decoders>
