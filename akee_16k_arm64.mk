@@ -686,7 +686,7 @@ endif
 ##                            CLOSE KO
 #
 #########################################################################
-KERNEL_IMAGE_TYPE := kernel_aarch64
+KERNEL_IMAGE_TYPE := kernel_aarch64_16k
 
 ifneq ($(KERNEL_A32_SUPPORT),true)
 	ifeq ($(TARGET_BUILD_KERNEL_VERSION),5.15)
