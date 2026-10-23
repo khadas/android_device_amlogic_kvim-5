@@ -96,6 +96,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
     vendor.media.hdmi.camera.faceback=true
 
 PRODUCT_PROPERTY_OVERRIDES += \
+    ro.config.media_vol_default=75
+
+PRODUCT_PROPERTY_OVERRIDES += \
     vendor.tv.need.preview_window=false
 
 PRODUCT_PROPERTY_OVERRIDES += \
