@@ -17,5 +17,6 @@
 PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/akee_arm64.mk \
     $(LOCAL_DIR)/akee_16k_arm64.mk \
+    $(LOCAL_DIR)/akee_16k_arm64_gms.mk \
     $(LOCAL_DIR)/akee_arm64_gms.mk
 
