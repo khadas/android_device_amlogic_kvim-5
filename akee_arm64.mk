@@ -46,7 +46,7 @@ BOARD_HWC_DISPLAY_TOPOLOGY ?= panel_primary_hdmi_extend
 IS_MULTIDISPLAY := true
 PRODUCT_SUPPORT_4K_UI := true
 endif
-
+PRODUCT_PROPERTY_OVERRIDES += ro.rk.ethernet_settings=true
 ########################################################################
 # put ms12 ddp dtshd dovi related to oem partitions.
 ########################################################################
