@@ -146,6 +146,7 @@ PRODUCT_PACKAGES += \
 #add for virtual display
 PRODUCT_PROPERTY_OVERRIDES += \
         debug.sf.display_white_lists=ScreenRecorder:scrcpy:Overlay:ScreenCapture-0:Recording \
+		debug.sf.display_package_white_lists=wifi \
         debug.sf.productionize_readback_screenshot=true
 
 NEED_ISP := true
