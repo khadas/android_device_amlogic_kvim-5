@@ -476,4 +476,4 @@ ifeq ($(SUPPORT_DISPLAY_OFFSET),true)
     $(call soong_config_set, amlogic_display_offset, support_display_offset, true)
 endif
 
-BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flag 0
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flag 1
