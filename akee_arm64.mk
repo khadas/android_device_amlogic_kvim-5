@@ -44,7 +44,7 @@ PRODUCT_SUPPORT_HDMI_INPUT_SWITCH := false
 else
 BOARD_HWC_DISPLAY_TOPOLOGY ?= panel_primary_hdmi_extend
 IS_MULTIDISPLAY := true
-PRODUCT_SUPPORT_4K_UI := true
+PRODUCT_SUPPORT_4K_UI := false
 endif
 PRODUCT_PROPERTY_OVERRIDES += ro.rk.ethernet_settings=true
 ########################################################################

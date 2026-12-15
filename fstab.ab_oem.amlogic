@@ -25,7 +25,7 @@ odm_dlkm                                                /odm_dlkm               
 /dev/block/by-name/factory                                      /mnt/vendor/factory               vfat    noatime,nodiratime,nosuid,noexec,dmask=0022                      wait,check
 /dev/block/platform/soc/fe08c000.mmc/by-name/misc       /misc                             emmc    defaults                                                         defaults
 # Add for zram. zramsize can be in numeric (byte) , in percent
-/dev/block/zram0     /mnt/vendor/swap_zram0             swap      defaults                             wait,zramsize=629145600
+/dev/block/zram0     /mnt/vendor/swap_zram0             swap      defaults                             wait,zramsize=2147483648
 /dev/block/loop     auto                loop      defaults                                  voldmanaged=loop:auto
 /devices/*.sd*/*/block/mmcblk*  auto          auto       defaults     voldmanaged=sdcard1:auto,encryptable=userdata
 /devices/*dwc3*/xhci-hcd*.*.auto/usb?/*/host*/target*/block/sd*  auto    auto    defaults       voldmanaged=usb:auto,encryptable=userdata
