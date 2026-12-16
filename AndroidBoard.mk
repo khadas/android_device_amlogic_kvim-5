@@ -13,7 +13,7 @@
 # limitations under the License.
 
 LOCAL_PATH := $(call my-dir)
-LOCAL_PATH := device/amlogic/akee
+LOCAL_PATH := device/amlogic/kvim-5
 
 include $(LOCAL_PATH)/kernel_config_build.mk
 include device/amlogic/common/factory.mk

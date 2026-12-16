@@ -1,4 +1,4 @@
-// RIL prebuilt libraries and binaries for akee
+// RIL prebuilt libraries and binaries for kvim-5
 // Converted from PRODUCT_COPY_FILES to comply with Android 16 check-non-ELF policy
 
 // chat binary (ppp dialer)

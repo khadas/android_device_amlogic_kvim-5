@@ -36,15 +36,15 @@ endif
 # if change the default values, need define prop above.
 
 ifeq ($(TARGET_BUILD_TABLET), true)
-$(call inherit-product, device/amlogic/common/products/tablet/akee/vendor_prop.mk)
+$(call inherit-product, device/amlogic/common/products/tablet/kvim-5/vendor_prop.mk)
 else
 PRODUCT_VENDOR_PROPERTIES += \
     ro.oem.key1=ATV00100025
 
 ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
-$(call inherit-product, device/amlogic/common/products/mbox/akee/vendor_prop.mk)
+$(call inherit-product, device/amlogic/common/products/mbox/kvim-5/vendor_prop.mk)
 else
-$(call inherit-product, device/amlogic/common/products/tv/akee/vendor_prop.mk)
+$(call inherit-product, device/amlogic/common/products/tv/kvim-5/vendor_prop.mk)
 endif
 endif
 

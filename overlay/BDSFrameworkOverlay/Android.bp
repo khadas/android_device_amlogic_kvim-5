@@ -1,5 +1,5 @@
 package {
-    default_applicable_licenses: ["device_amlogic_akee_license"],
+    default_applicable_licenses: ["device_amlogic_kvim-5_license"],
 }
 
 runtime_resource_overlay {

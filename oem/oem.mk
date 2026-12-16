@@ -5,13 +5,13 @@ else
 CUSTOM_IMAGE_PARTITION_SIZE := 31457280
 endif
 CUSTOM_IMAGE_FILE_SYSTEM_TYPE := ext4
-CUSTOM_IMAGE_DICT_FILE := device/amlogic/akee/oem/oem_dict.txt
+CUSTOM_IMAGE_DICT_FILE := device/amlogic/kvim-5/oem/oem_dict.txt
 CUSTOM_IMAGE_SELINUX := true
 
 ifeq ($(TARGET_BUILD_GMS), true)
-CUSTOM_IMAGE_COPY_FILES := device/amlogic/akee/oem/oem_gms.prop:oem.prop
+CUSTOM_IMAGE_COPY_FILES := device/amlogic/kvim-5/oem/oem_gms.prop:oem.prop
 else
-CUSTOM_IMAGE_COPY_FILES := device/amlogic/akee/oem/oem.prop:oem.prop
+CUSTOM_IMAGE_COPY_FILES := device/amlogic/kvim-5/oem/oem.prop:oem.prop
 endif
 
 ifeq ($(TARGET_BUILD_OEM_WITH_LICENSE_FILES), true)

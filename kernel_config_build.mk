@@ -1,6 +1,6 @@
 
 
-DEVICE_PRODUCT_PATH := device/amlogic/akee
+DEVICE_PRODUCT_PATH := device/amlogic/kvim-5
 
 
 KERNEL_ROOTDIR := common

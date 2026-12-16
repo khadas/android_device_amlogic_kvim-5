@@ -18,12 +18,11 @@
 #
 #ATV version, need compile DRM related modules
 
-BOARD_COMPILE_ATV := false
-BOARD_COMPILE_CTS := true
+ifneq ($(BOARD_COMPILE_ATV),false)
+  BOARD_COMPILE_CTS := true
+endif
 
-DONT_DEXPREOPT_PREBUILTS := true
-
-PRODUCT_DIR := akee
+PRODUCT_DIR := kvim-5
 # For android 64 bit system
 ANDROID_BUILD_TYPE = 64
 
@@ -31,24 +30,37 @@ ANDROID_64_BIT_ONLY := true
 
 TARGET_BUILD_KERNEL_VERSION ?= 6.12
 
-TARGET_BUILD_GMS := true
 TARGET_BUILD_TABLET := true
 
- # akee use new selinux
+ # kvim-5 use new selinux
 TARGET_SELINUX_LEGACY := false
 
-BOARD_HWC_DISPLAY_TOPOLOGY := panel_primary_hdmi_extend
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+# build as mbox
+BOARD_HWC_DISPLAY_TOPOLOGY ?= hdmi_only
+TARGET_BUILD_TABLET := false
+IS_MULTIDISPLAY := false
+PRODUCT_SUPPORT_CEC_EARC := false
+PRODUCT_SUPPORT_4K_UI := false
+else
+BOARD_HWC_DISPLAY_TOPOLOGY ?= panel_primary_hdmi_extend
 IS_MULTIDISPLAY := true
+PRODUCT_SUPPORT_4K_UI := true
+endif
 
 ########################################################################
 # put ms12 ddp dtshd dovi related to oem partitions.
 ########################################################################
 TARGET_BUILD_OEM_WITH_LICENSE_FILES := true
 
-# For EDLA device, uses faceback camera
-CONFIG_CAMERA_FEATURE := back
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.vendor.camera_usb.faceback=true
+########################################################################
+# Use ATK UI for A311Y3
+########################################################################
+ifeq ($(TARGET_BUILD_TABLET),true)
+PRODUCT_SUPPORT_ATK_UI := false
+else
+PRODUCT_SUPPORT_ATK_UI := true
+endif
 
 ########################################################################
 # Dynamic enable start/stop zygote_secondary in 64bits
@@ -57,18 +69,54 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # Inherit from those products. Most specific first.
 ########################################################################
-ifeq ($(ANDROID_64_BIT_ONLY), true)
-$(call inherit-product, build/make/target/product/core_64_bit_only.mk)
-else
 ifeq ($(ANDROID_BUILD_TYPE), 64)
-$(call inherit-product, build/target/product/core_64_bit.mk)
+$(call inherit-product, build/make/target/product/core_64_bit_only.mk)
+# Enable DM file pre-opting to reduce first boot time
+PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
+PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := verify
 endif
-endif
-
+ifeq ($(TARGET_BUILD_TABLET),true)
+# TODO move to common tablet
 # tablet permissions
 PRODUCT_COPY_FILES += \
     device/amlogic/common/products/tablet/permissions/tablet_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_core_hardware.xml \
     device/amlogic/common/products/tablet/permissions/tablet_sdk_excluded_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_sdk_excluded_core_hardware.xml
+
+$(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_system.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_system_ext.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_vendor.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_product.mk)
+
+PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
+    system/app/GoogleExtShared/GoogleExtShared.apk \
+    system/app/GoogleExtShared/oat/% \
+    system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk \
+    system/priv-app/GooglePackageInstaller/oat/% \
+    system/app/GooglePrintRecommendationService/GooglePrintRecommendationService.apk \
+    system/app/GooglePrintRecommendationService/oat/% \
+    system/priv-app/TagGoogle/TagGoogle.apk \
+    system/priv-app/TagGoogle/oat/% \
+    system/etc/permissions/privapp-permissions-google-system.xml \
+    system/etc/sysconfig/google-hiddenapi-package-allowlist.xml \
+
+else
+# For overlaying the google ATV default tv_core_hardware.xml, don't move
+PRODUCT_COPY_FILES += \
+    device/amlogic/$(PRODUCT_DIR)/permissions/tv_core_hardware.xml:system/etc/permissions/tv_core_hardware.xml
+
+$(call inherit-product, device/google/atv/products/atv_mainline_system.mk)
+
+# GTVS
+PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
+    system/app/GoogleExtShared/GoogleExtShared.apk \
+    system/etc/permissions/privapp-permissions-google.xml \
+    system/etc/permissions/privapp-permissions-atv.xml \
+    system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk \
+    system/usr/idc/virtual-remote.idc \
+    system/usr/keylayout/virtual-remote.kl \
+    system/usr/keychars/virtual-remote.kcm
+
+endif # end for TARGET_BUILD_TABLET
 
 # Mainline modules
 PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
@@ -84,20 +132,9 @@ PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
     system/priv-app/InProcessNetworkStack/InProcessNetworkStack.apk \
     system/priv-app/PlatformNetworkPermissionConfig/PlatformNetworkPermissionConfig.apk
 
-PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
-    system/app/GoogleExtShared/GoogleExtShared.apk \
-    system/app/GoogleExtShared/oat/% \
-    system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk \
-    system/priv-app/GooglePackageInstaller/oat/% \
-    system/app/GooglePrintRecommendationService/GooglePrintRecommendationService.apk \
-    system/app/GooglePrintRecommendationService/oat/% \
-    system/priv-app/TagGoogle/TagGoogle.apk \
-    system/priv-app/TagGoogle/oat/% \
-    system/etc/permissions/privapp-permissions-google-system.xml \
-    system/etc/sysconfig/google-hiddenapi-package-allowlist.xml \
-
 # dexopt files are side-effects of already allowed files
 PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += %.odex %.vdex %.art
+
 
 #add meson display
 PRODUCT_PACKAGES += \
@@ -112,12 +149,10 @@ PRODUCT_PACKAGES += \
 
 #add for virtual display
 PRODUCT_PROPERTY_OVERRIDES += \
-        debug.sf.display_white_lists=ScreenRecorder:scrcpy:ScreenCapture-0 \
+        debug.sf.display_white_lists=ScreenRecorder:scrcpy:Overlay:ScreenCapture-0:Recording \
         debug.sf.productionize_readback_screenshot=true
 
 NEED_ISP := true
-
-PRODUCT_SUPPORT_4K_UI := true
 
 PRODUCT_COPY_FILES += \
       device/amlogic/$(PRODUCT_DIR)/files/privapp_allowlist_android.ext.services.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp_allowlist_android.ext.services.xml
@@ -125,15 +160,18 @@ PRODUCT_COPY_FILES += \
 ifeq ($(PRODUCT_SUPPORT_4K_UI), true)
 #config of 2160UI surfaceflinger
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.sf.lcd_density=480
-PRODUCT_COPY_FILES += \
-      device/amlogic/$(PRODUCT_DIR)/files/default_display_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/default.xml
+    ro.sf.lcd_density=480 \
+    ro.surface_flinger.max_external_display_graphics_width=1920 \
+    ro.surface_flinger.max_external_display_graphics_height=1080
+PRODUCT_PACKAGES += 4KUIOverlay
 else
 #config of 1080UI surfaceflinger
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=240
 endif
 
+PRODUCT_COPY_FILES += \
+      device/amlogic/$(PRODUCT_DIR)/files/default_display_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/default.xml
 # config of surfaceflinger
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.surface_flinger.max_frame_buffer_acquired_buffers=3
@@ -192,30 +230,100 @@ TARGET_BUILD_KERNEL_USING_14_5.15 ?= true
 #                            TV
 #
 ########################################################################
+PRODUCT_SUPPORT_DTVKIT ?= false
+TARGET_BUILD_IRDETO ?= false
+SUPPORT_CBS ?= false
 TARGET_BUILD_LIVETV := true
+ifeq ($(TARGET_PRODUCT),ac212)
+PRODUCT_SUPPORT_DTVKIT := false
+endif
+ifeq ($(TARGET_BUILD_IRDETO),true)
+TARGET_BUILD_LIVETV := true
+endif
+
+ifeq ($(SUPPORT_CBS),true)
+SUPPORT_TUNERHAL := true
+CBS_VERSION := V3
+TARGET_BUILD_LIVETV :=true
+endif
+
+ifeq ($(PRODUCT_SUPPORT_DTVKIT),true)
+SUPPORT_DTVKIT_IN_VENDOR := true
+TARGET_BUILD_LIVETV := true
+endif
+
+ifeq ($(PRODUCT_SUPPORT_DTVKIT),true)
+
+#PRODUCT_SUPPORT_DTVKIT_PIP := true
+#PRODUCT_SUPPORT_DTVKIT_FCC := true
+
+ifeq ($(PRODUCT_SUPPORT_DTVKIT_PIP),true)
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.tv.dtv.pipfcc.architecture=true \
+    vendor.amtsplayer.pipeline=1 \
+    vendor.tv.dtv.enable.pip=true
+endif
+
+ifeq ($(PRODUCT_SUPPORT_DTVKIT_FCC),true)
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.tv.dtv.pipfcc.architecture=true \
+    vendor.amtsplayer.pipeline=1 \
+    vendor.tv.dtv.enable.fcc=true
+endif
+endif#dtvkit
+
+ifeq ($(TARGET_BUILD_LIVETV),true)
+PRODUCT_PACKAGES += \
+    droidlogic.tv.software.core.xml
+
+#dvbstack
+PRODUCT_ADTV_CONFIG := disable_adtv
+BOARD_HAS_ADTV := false
+BOARD_DISABLE_DVB_AUDIO := true
+
+#dtvkit
+ifneq ($(TARGET_BUILD_IRDETO),true)
+#PRODUCT_SUPPORT_DTVKIT := true
+#SUPPORT_DTVKIT_IN_VENDOR := true
+endif
+endif
 
 #do not enable it in aosp build
 ifneq ($(BOARD_COMPILE_ATV),false)
 BOARD_ENABLE_FAR_FIELD_AEC := true
 endif
-
+ifeq ($(TARGET_BUILD_TABLET),true)
 $(call inherit-product, device/amlogic/common/products/tablet/product_tablet.mk)
+else
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+$(call inherit-product, device/amlogic/common/products/mbox/product_mbox.mk)
+else
+$(call inherit-product, device/amlogic/common/products/tv/product_tv.mk)
+endif
+endif
 $(call inherit-product, device/amlogic/$(PRODUCT_DIR)/device.mk)
 $(call inherit-product, device/amlogic/$(PRODUCT_DIR)/vendor_prop.mk)
 $(call inherit-product-if-exists, vendor/amlogic/$(PRODUCT_DIR)/device-vendor.mk)
-
-# do not add '--preferred-density' option for edla
-# this will increase about 8M size for image
-PRODUCT_AAPT_PREF_CONFIG :=
+#add feature mediashell.vp9_mirror
+PRODUCT_COPY_FILES += \
+    device/amlogic/$(PRODUCT_DIR)/permissions/com.google.android.apps.mediashell.vp9_mirror.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/com.google.android.apps.mediashell.vp9_mirror.xml
 
 ########################################################################
 #
 #                            ADLA
 #
 ########################################################################
-# akee has NN
+# kvim-5 has NN
 BOARD_ADLA_SERVICE_ENABLE := true
 $(call inherit-product, vendor/amlogic/common/adla_lib/adla.mk)
+
+
+#########################################################################
+#
+#                                                CTC
+#
+#########################################################################
+BUILD_WITH_CTC_MEDIAPROCESSOR := true
 
 #########################################################################
 #
@@ -231,17 +339,25 @@ BUILD_WITH_AML_MP := true
 #########################################################################
 TARGET_WITH_MEDIA_EXT_LEVEL := 4
 
-PRODUCT_NAME := akee_arm64_gms
-PRODUCT_DEVICE := akee
+PRODUCT_NAME := kvim-5_16k_arm64
+PRODUCT_DEVICE := kvim-5
 PRODUCT_BRAND := Amlogic
-PRODUCT_MODEL := akee
+PRODUCT_MODEL := kvim-5_16k
 PRODUCT_MANUFACTURER := Amlogic
 
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.soc.manufacturer=Amlogic \
     ro.soc.model=A311Y3
 
+ifeq ($(TARGET_BUILD_TABLET),true)
 PRODUCT_TYPE := tablet
+else
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+PRODUCT_TYPE := mbox
+else
+PRODUCT_TYPE := tv
+endif
+endif
 
 WITH_LIBPLAYER_MODULE := false
 
@@ -261,9 +377,11 @@ BOARD_USES_ODM_EXTIMAGE := true
 #LAUNCH_VERSION default B
 LAUNCH_VERSION ?= B
 
+BOARD_DM_TIMEOUT ?= true
+
 TARGET_USE_AML_EROFS_TOOL := true
 
-ifneq ($(filter T U B,$(LAUNCH_VERSION)),)
+ifneq ($(filter T U V B,$(LAUNCH_VERSION)),)
 TARGET_GPT_PART ?= true
 BUILDING_INIT_BOOT_IMAGE ?= true
 
@@ -271,29 +389,35 @@ BUILDING_INIT_BOOT_IMAGE ?= true
 HWC_ENABLE_AIDL := true
 endif
 
-ifeq ($(LAUNCH_VERSION),B)
-AML_GPT_PART := device/amlogic/akee/part_table_6_12_gms.txt
+ifeq ($(TARGET_PRODUCT),kvim-5_16k_arm64)
+override DEVICE_PRODUCT_PATH := device/amlogic/kvim-5_16k
+PRODUCT_DTB_NAME := kvim-5_16k
+PRODUCT_KERNEL_PATH := 6.12
+endif
+
+ifneq ($(filter V B,$(LAUNCH_VERSION)),)
+AML_GPT_PART := device/amlogic/kvim-5/part_table_6_12.txt
 endif
 
 ifeq ($(LAUNCH_VERSION),U)
-AML_GPT_PART := device/amlogic/akee/part_table_5_15_gms.txt
+AML_GPT_PART := device/amlogic/kvim-5/part_table_5_15.txt
 endif
 
 ifeq ($(LAUNCH_VERSION),T)
-AML_GPT_PART := device/amlogic/akee/part_table_33.txt
+AML_GPT_PART := device/amlogic/kvim-5/part_table_33.txt
 endif
 
 ifeq ($(LAUNCH_VERSION),S)
 TARGET_GPT_PART ?= true
-AML_GPT_PART := device/amlogic/akee/part_table_31.txt
+AML_GPT_PART := device/amlogic/kvim-5/part_table_31.txt
 endif
 
-ifneq ($(filter T U B,$(LAUNCH_VERSION)),)
+ifneq ($(filter T U V B,$(LAUNCH_VERSION)),)
 ifneq ($(KERNEL_A32_SUPPORT),true)
 ifeq ($(TARGET_BUILD_KERNEL_VERSION),6.12)
-BOARD_PREBUILT_BOOTIMAGE := device/amlogic/akee-kernel/6.12/gki/boot-lz4.img
+BOARD_PREBUILT_BOOTIMAGE := device/amlogic/kvim-5_16k-kernel/6.12/gki/boot-lz4.img
 else
-BOARD_PREBUILT_BOOTIMAGE := device/amlogic/akee-kernel/5.15/gki/boot-lz4.img
+BOARD_PREBUILT_BOOTIMAGE := device/amlogic/kvim-5_16k-kernel/5.15/gki/boot-lz4.img
 endif
 TARGET_NO_KERNEL := true
 BOARD_AVB_BOOT_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
@@ -325,7 +449,7 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 #########Support compiling out encrypted zip/aml_upgrade_package.img directly
 #PRODUCT_BUILD_SECURE_BOOT_IMAGE_DIRECTLY := true
 ifeq ($(PRODUCT_BUILD_SECURE_BOOT_IMAGE_DIRECTLY),true)
-PRODUCT_AML_SECUREBOOT_USERKEY := ./bootloader/uboot-repo/bl33/board/v2019/amlogic/akee_pxp_v1/aml-user-key.sig
+PRODUCT_AML_SECUREBOOT_USERKEY := ./bootloader/uboot-repo/bl33/board/v2019/amlogic/kvim-5_pxp_v1/aml-user-key.sig
 PRODUCT_AML_SECUREBOOT_SIGNTOOL := ./bootloader/uboot-repo/fip/a9/aml_encrypt_a9
 PRODUCT_AML_SECUREBOOT_SIGNBOOTLOADER := $(PRODUCT_AML_SECUREBOOT_SIGNTOOL) --bootsig \
                                          --amluserkey $(PRODUCT_AML_SECUREBOOT_USERKEY) \
@@ -337,8 +461,8 @@ PRODUCT_AML_SECUREBOOT_SIGBIN := $(PRODUCT_AML_SECUREBOOT_SIGNTOOL) --binsig \
 endif #ifeq ($(PRODUCT_BUILD_SECURE_BOOT_IMAGE_DIRECTLY),true)
 
 #########Support compiling out encrypted zip/aml_upgrade_package.img directly with Aml_Linux_SecureBootV3_SignTool
-BOARD_AML_SECUREBOOT_KEY_DIR := ./bootloader/uboot-repo/bl33/v2019/board/amlogic/akee_pxp_v1/aml-key
-BOARD_AML_SECUREBOOT_SOC_TYPE := akee
+BOARD_AML_SECUREBOOT_KEY_DIR := ./bootloader/uboot-repo/bl33/v2019/board/amlogic/kvim-5_pxp_v1/aml-key
+BOARD_AML_SECUREBOOT_SOC_TYPE := kvim-5_16k
 
 #################################################################
 #
@@ -439,7 +563,7 @@ BUILD_WITH_VIEWRIGHT_STB := false
 #
 ##########################################################################
 ifeq ($(BOARD_COMPILE_ATV), false)
-#BUILD_WITH_MIRACAST := true
+BUILD_WITH_MIRACAST := true
 endif
 
 ########################################################################
@@ -501,6 +625,14 @@ BUILD_WITH_SOC_TYPE_A311Y3 := true
 #########################################################################
 BOARD_USES_DYNAMIC_FINGERPRINT ?= true
 
+########################################################################
+#
+#                        dsp_util
+#
+########################################################################
+
+$(call inherit-product, vendor/amlogic/common/dsp/dsp_util.mk)
+
 #########################################################################
 #
 #                                     TB detect
@@ -525,6 +657,7 @@ endif
 ifeq ($(LAUNCH_VERSION),T)
 my_src_fstab := fstab.ab_33
 endif
+
 my_dst_fstab := $(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.amlogic
 
 PRODUCT_COPY_FILES += \
@@ -535,17 +668,25 @@ TARGET_RECOVERY_FSTAB ?= device/amlogic/common/recovery/recovery_f2fs.fstab
 
 $(call inherit-product, device/amlogic/common/media.mk)
 
-#GPU_HW_VERSION=r1p0
+#GPU_HW_VERSION=r0p1
 include device/amlogic/common/gpu/krake-user-arm64.mk
 
-include device/amlogic/common/products/tablet/akee/akee.mk
+ifeq ($(TARGET_BUILD_TABLET),true)
+include device/amlogic/common/products/tablet/kvim-5/kvim-5.mk
+else
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+include device/amlogic/common/products/mbox/kvim-5/kvim-5.mk
+else
+include device/amlogic/common/products/tv/kvim-5/kvim-5.mk
+endif
+endif
 
 ########################################################################
 #
 ##                            CLOSE KO
 #
 #########################################################################
-KERNEL_IMAGE_TYPE := kernel_aarch64
+KERNEL_IMAGE_TYPE := kernel_aarch64_16k
 
 ifneq ($(KERNEL_A32_SUPPORT),true)
 	ifeq ($(TARGET_BUILD_KERNEL_VERSION),5.15)
@@ -581,7 +722,11 @@ ifneq ($(KERNEL_A32_SUPPORT),true)
 ifeq ($(KERNEL_IMAGE_TYPE),kernel_aarch64_tv)
 CLOSE_KO_DIR := $(CLOSE_KO_DIR)/A64_tv
 else
+ifeq ($(KERNEL_IMAGE_TYPE),kernel_aarch64_16k)
+CLOSE_KO_DIR := $(CLOSE_KO_DIR)/A64_16k
+else
 CLOSE_KO_DIR := $(CLOSE_KO_DIR)/A64
+endif
 endif
 else
 CLOSE_KO_DIR := $(CLOSE_KO_DIR)/A32
@@ -605,8 +750,8 @@ ifeq ($(TARGET_BUILD_LIVETV),true)
 #include device/amlogic/common/prebuilt_modules/tuner/tuner.mk
 
 #cuva
-#CUVA_MODULE := true
-#include device/amlogic/common/prebuilt_modules/video_algorithm/cuva/$(CLOSE_KO_DIR)/cuva.mk
+CUVA_MODULE := true
+include device/amlogic/common/prebuilt_modules/video_algorithm/cuva/$(CLOSE_KO_DIR)/cuva.mk
 endif
 
 ifeq ($(BOARD_GDC_FW_CALC),true)
@@ -623,10 +768,16 @@ include $(wildcard vendor/amlogic/common/auto_patch/Android.mk)
 
 #ISP
 PRODUCT_PACKAGES += libisp5aml
-
+ifeq ($(CAMERA_DPTZ),true)
+PRODUCT_PACKAGES += libnnsdk
+endif
 #CVE
 PRODUCT_PACKAGES += libcvev2
 
+#Camera2
+ifeq ($(BOARD_COMPILE_ATV), true)
+	PRODUCT_PACKAGES += Camera2
+endif
 #########################################################################
 #
 #                  ueventd parallel restorecon dirs
@@ -641,31 +792,64 @@ BOARD_ENABLE_LIGHT_CONTROL := true
 
 ########################################################################
 #
-#                        dsp_util
+##                          AVSync Tune Property
 #
+#########################################################################
+include device/amlogic/kvim-5/AVSync.mk
+
 ########################################################################
-
-$(call inherit-product, vendor/amlogic/common/dsp/dsp_util.mk)
-
-########################################################################
 #
-###                          AVSync Tune Property
+##                          AVF
 #
-##########################################################################
-include device/amlogic/akee/AVSync.mk
-
-# AVF
+#########################################################################
 $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk)
 
-#Tvdata config
+########################################################################
+#
+##                          Turbowhiteboard
+#
+#########################################################################
+ifneq ($(BOARD_COMPILE_HDMITX_ONLY), true)
 ifeq ($(LAUNCH_VERSION),B)
+include vendor/amlogic/reference/prebuilt/TurboWhiteboard/whiteboard.device.mk
+endif
+endif
+
+#Tvdata config
+ifneq ($(filter V B,$(LAUNCH_VERSION)),)
 BOARD_USES_TVDATAIMAGE := true
 TVDATACONFIG_FILES := \
      device/amlogic/$(PRODUCT_DIR)/tvdata/*
 endif
 
-# Disable Scudo outside of eng builds to save RAM.
+# EArc Hal
+PRODUCT_SUPPORT_CEC_EARC?=true
+ifeq ($(PRODUCT_SUPPORT_CEC_EARC), true)
+PRODUCT_PACKAGES += \
+    android.hardware.tv.hdmi.earc-service.droidlogic
+endif
+
+# Hdmi Input Switch Hal
+PRODUCT_SUPPORT_HDMI_INPUT_SWITCH?=true
+ifeq ($(PRODUCT_SUPPORT_HDMI_INPUT_SWITCH), true)
+PRODUCT_PACKAGES += \
+    vendor.amlogic.hardware.hdmi.inputswitch-service.droidlogic
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.tv.hdmi.port.extension.en=1
+endif
+
+# Disable Jmalloc outside of eng builds to save RAM.
 ifeq (,$(filter eng, $(TARGET_BUILD_VARIANT)))
-PRODUCT_DISABLE_SCUDO := true
-MALLOC_LOW_MEMORY := true
+MALLOC_LOW_MEMORY := false
+endif
+
+ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.hdmi.cec_device_types=playback_device \
+    ro.hdmi.device_type=4 \
+    ro.vendor.hdmi.auto_otp=true \
+    ro.config.media_vol_steps=25
+#overlay for seamless switch
+PRODUCT_PACKAGES += \
+    MatchContentOverlay
 endif

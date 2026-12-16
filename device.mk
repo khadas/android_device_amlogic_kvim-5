@@ -73,7 +73,7 @@ PRODUCT_SOONG_NAMESPACES += \
     vendor/amlogic/common \
     vendor/amlogic/reference \
     vendor/amlogic/$(PRODUCT_DIR) \
-    device/amlogic/akee
+    device/amlogic/kvim-5
 
 ifneq ($(TARGET_BUILD_TABLET), true)
 PRODUCT_CHARACTERISTICS := tv,nosdcard
@@ -292,7 +292,7 @@ PRODUCT_COPY_FILES += \
     device/amlogic/$(PRODUCT_DIR)/files/face_detect512.nb:$(TARGET_COPY_OUT_VENDOR)/etc/face_detect512.nb
 
 ifneq ($(TARGET_BUILD_TABLET), true)
-PRODUCT_CHARACTERISTICS := akee,nosdcard
+PRODUCT_CHARACTERISTICS := kvim-5,nosdcard
 ifeq ($(BOARD_COMPILE_ATV), false)
 PRODUCT_PACKAGES += BDSFrameworkOverlay
 endif
@@ -324,14 +324,14 @@ ifneq ($(TARGET_BUILD_TABLET), true)
 $(call inherit-product, frameworks/native/build/tablet-7in-hdpi-1024-dalvik-heap.mk)
 
 ifeq ($(BOARD_COMPILE_HDMITX_ONLY), true)
-$(call inherit-product, device/amlogic/common/products/mbox/akee/device.mk)
+$(call inherit-product, device/amlogic/common/products/mbox/kvim-5/device.mk)
 else
-$(call inherit-product, device/amlogic/common/products/tv/akee/device.mk)
+$(call inherit-product, device/amlogic/common/products/tv/kvim-5/device.mk)
 endif
 else
 # setup dalvik vm configs.
 $(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
-$(call inherit-product, device/amlogic/common/products/tablet/akee/device.mk)
+$(call inherit-product, device/amlogic/common/products/tablet/kvim-5/device.mk)
 PRODUCT_COPY_FILES += \
     device/amlogic/$(PRODUCT_DIR)/touchscreen.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/touchscreen.rc
 endif

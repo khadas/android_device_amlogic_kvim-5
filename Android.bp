@@ -17,7 +17,7 @@ soong_namespace {
     imports: [
         "device/amlogic/common",
         "vendor/amlogic/common",
-        "vendor/amlogic/akee",
+        "vendor/amlogic/kvim-5",
     ],
 }
 
@@ -26,7 +26,7 @@ soong_namespace {
 //     CONSULT THE OWNERS AND opensource-licensing@google.com BEFORE
 //     DEPENDING ON IT IN YOUR PROJECT. ***
 package {
-    default_applicable_licenses: ["device_amlogic_akee_license"],
+    default_applicable_licenses: ["device_amlogic_kvim-5_license"],
 }
 
 // Added automatically by a large-scale-change that took the approach of
@@ -44,7 +44,7 @@ package {
 // used in the current project.
 // See: http://go/android-license-faq
 license {
-    name: "device_amlogic_akee_license",
+    name: "device_amlogic_kvim-5_license",
     visibility: [":__subpackages__"],
     license_kinds: [
         "SPDX-license-identifier-Apache-2.0",

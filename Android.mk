@@ -20,7 +20,7 @@
 # to only building on ARM if they include assembly. Individual makefiles
 # are responsible for having their own logic, for fine-grained control.
 
-ifneq (,$(filter $(TARGET_PRODUCT),akee akee_arm64 akee_16k_arm64))
+ifneq (,$(filter $(TARGET_PRODUCT),kvim-5 kvim-5_arm64 kvim-5_16k_arm64))
 LOCAL_PATH := $(call my-dir)
 # if some modules are built directly from this directory (not subdirectories),
 # their rules should be written here.
