@@ -17,7 +17,9 @@
 # build for Meson reference board.
 #
 #ATV version, need compile DRM related modules
-
+BOARD_COMPILE_HDMITX_ONLY := false
+BOARD_COMPILE_ATV := false
+BOARD_COMPILE_CTS := false
 ifneq ($(BOARD_COMPILE_ATV),false)
   BOARD_COMPILE_CTS := true
 endif
